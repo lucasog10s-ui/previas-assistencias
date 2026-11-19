@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auto Mecânica Exemplo · Prévia de demonstração</title>
+<meta name="description" content="Modelo de demonstração de site para oficinas mecânicas em Belo Horizonte: revisão, freios, suspensão, troca de óleo, injeção eletrônica, alinhamento e balanceamento.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23A84C1E'/%3E%3Cpath d='M8 19h16l-1.6-4.2A2 2 0 0 0 20.5 13.5h-9A2 2 0 0 0 9.6 14.8Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='19' r='1.8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='21' cy='19' r='1.8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#F6F3EE;--bg1:#EFEBE4;--bg2:#FFFFFF;--bg3:#F3EEE6;
+  --line:#E4DDD4;--tx:#243038;--tx2:#5C6A72;--tx3:#7A868E;
+  --acc:#A84C1E;--acc2:#C45C26;--on:#FFFFFF;--brand:#A84C1E;
+  --acc-rgb:168,76,30;--steel:#243038;--steel-rgb:36,48,56;
+  --ease:cubic-bezier(.22,1,.36,1);--wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg0);color:var(--tx);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{text-wrap:balance;font-weight:600;overflow-wrap:anywhere}
+p{text-wrap:pretty;overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.demo{background:var(--steel);color:#F4F1E4;text-align:center;font-size:14px;line-height:20px;font-weight:500;padding:8px 16px}
+.demo a{text-decoration:underline;font-weight:600;color:#F0C08A;text-underline-offset:2px}
+.topbar{background:var(--bg0);border-bottom:1px solid var(--line);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:8px;padding-bottom:8px}
+.topbar span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.topbar svg.i{width:16px;height:16px;color:var(--acc)}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg1) 88%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0;color:var(--tx)}
+.brand .mark{width:36px;height:36px;border-radius:999px;background:var(--acc);color:var(--on);display:grid;place-items:center;flex:none}
+.brand .mark svg.i{width:18px;height:18px}
+.brand span{min-width:0;overflow-wrap:anywhere}
+nav.menu{display:flex;gap:24px;margin-left:auto;font-size:14px;line-height:20px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+nav.menu a{color:var(--tx2);transition:color .3s var(--ease)}
+nav.menu a:hover,nav.menu a.on{color:var(--tx)}
+nav.menu a.hl{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:12px 16px;font-size:16px;line-height:24px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background-color .3s var(--ease),opacity .3s var(--ease),transform .3s var(--ease);font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--acc);color:var(--on)}
+.btn.pri:hover{opacity:.92}
+.btn.ghost{border-color:var(--line);color:var(--tx);background:transparent}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.sm{font-size:14px;line-height:20px;padding:8px 12px}
+.btn svg.i{width:20px;height:20px}
+.hdr-cta{flex:none}
+.hero{position:relative;background:var(--steel);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.2) contrast(1.04) brightness(.88)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(105deg,rgba(var(--steel-rgb),.88) 0%,rgba(var(--steel-rgb),.58) 48%,rgba(var(--acc-rgb),.28) 100%)}
+.hero .wrap{position:relative;padding-top:80px;padding-bottom:80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F0C08A;margin-bottom:16px}
+.hero h1{font-size:60px;line-height:60px;max-width:680px;letter-spacing:-.02em;background:linear-gradient(90deg,#FFFFFF 0%,#9B9B9B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(90deg,#F0C08A 0%,#C45C26 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:560px;margin-top:24px;font-size:18px;line-height:28px;color:rgba(255,255,255,.92)}
+.proof{display:flex;align-items:center;gap:8px;margin-top:24px;font-size:14px;line-height:20px;color:rgba(255,255,255,.82)}
+.proof b{color:#fff}
+.finder{margin-top:32px;max-width:640px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--tx)}
+.finder h2{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin-bottom:12px}
+.finder form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:8px}
+.finder select,.finder input{width:100%;background:var(--bg3);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:12px;font:500 14px/20px Manrope,sans-serif;min-width:0}
+.finder input::placeholder{color:var(--tx3)}
+.finder .err{display:none;margin-top:8px;font-size:12px;line-height:16px;color:#A33B2B}
+.finder.invalid .err{display:block}
+.finder.invalid select:invalid{border-color:#A33B2B}
+.aicap{position:absolute;right:16px;bottom:12px;font-size:12px;line-height:16px;color:rgba(255,255,255,.7)}
+.benefits{background:var(--bg1);border-bottom:1px solid var(--line)}
+.benefits .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.benefit{display:flex;gap:12px;align-items:center;padding:24px 16px}
+.benefit + .benefit{box-shadow:-1px 0 0 var(--line)}
+.benefit svg.i{width:32px;height:32px;color:var(--acc)}
+.benefit b{display:block;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.benefit span{display:block;font-size:12px;line-height:16px;color:var(--tx3)}
+section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.sec-head h2{font-size:30px;line-height:36px;text-transform:uppercase;letter-spacing:.02em}
+.sec-head p{color:var(--tx2);font-size:14px;line-height:20px;max-width:420px}
+.sec-head a{font-size:14px;line-height:20px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.light{background:#F4F1EC;color:var(--tx)}
+.light .sec-head p{color:#555}
+.light .sec-head a{color:var(--acc)}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;transition:transform .5s var(--ease)}
+.cat:hover{transform:translateY(-4px)}
+.cat .c{width:112px;height:112px;border-radius:9999px;background:#fff;border:1px solid #E2E2E2;display:grid;place-items:center;color:var(--acc);transition:border-color .3s var(--ease)}
+.cat:hover .c{border-color:var(--acc)}
+.cat .c svg.i{width:48px;height:48px;stroke-width:1.4}
+.cat b{font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cat span{font-size:12px;line-height:16px;color:#666;margin-top:-8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid #E2E2E2;border-radius:16px;padding:8px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.08)}
+.card .ph{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#243038;display:grid;place-items:center;color:var(--acc2);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px 8px 8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:16px;line-height:24px;font-weight:600}
+.card p{font-size:14px;line-height:20px;color:#555;flex:1}
+.card .btn{text-align:center;margin-top:8px;font-size:14px;line-height:20px;padding:8px 12px}
+.tag{align-self:start;font-size:12px;line-height:16px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 16%, #fff);border-radius:9999px;padding:2px 8px}
+.note{margin-top:24px;font-size:14px;line-height:20px;color:#555;display:flex;align-items:center;gap:8px}
+.note svg.i{color:var(--acc);flex:none}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo{position:relative;min-height:320px;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.promo>img{position:absolute;right:0;top:0;height:100%;width:55%;object-fit:cover}
+.promo::after{content:"";position:absolute;right:0;top:0;height:100%;width:55%;background:rgba(var(--acc-rgb),.14);mix-blend-mode:multiply;pointer-events:none}
+.promo .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg2) 45%,transparent 80%)}
+.promo .in{position:relative;max-width:340px}
+.promo small{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.promo h3{font-size:30px;line-height:36px;margin:12px 0 12px}
+.promo h3 span{color:var(--acc)}
+.promo p{font-size:14px;line-height:20px;color:var(--tx2);margin-bottom:24px}
+.facts{background:#F4F1EC;color:var(--tx);border-top:1px solid #E2E2E2;padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{display:flex;gap:12px;align-items:center;padding:24px 16px}
+.fact + .fact{box-shadow:-1px 0 0 #E2E2E2}
+.fact svg.i{width:32px;height:32px;color:var(--acc);flex:none}
+.fact b{display:block;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fact span{display:block;font-size:12px;line-height:16px;color:#555}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px}
+.step .n{width:40px;height:40px;border-radius:9999px;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700;margin-bottom:24px}
+.step h3{font-size:20px;line-height:28px;margin-bottom:8px}
+.step p{font-size:14px;line-height:20px;color:var(--tx2)}
+.tagline{padding:80px 0;background:#F3E6D8}
+.tagline-inner{max-width:720px;margin:0 auto;text-align:center}
+.tagline h2{font-size:36px;line-height:40px;font-weight:600;color:var(--tx)}
+.tagline .word{opacity:.3;transition:opacity .5s var(--ease);display:inline}
+.tagline.is-in .word{opacity:1}
+.tagline.is-in .word:nth-child(1){transition-delay:0ms}
+.tagline.is-in .word:nth-child(2){transition-delay:60ms}
+.tagline.is-in .word:nth-child(3){transition-delay:120ms}
+.tagline.is-in .word:nth-child(4){transition-delay:180ms}
+.tagline.is-in .word:nth-child(5){transition-delay:240ms}
+.tagline.is-in .word:nth-child(6){transition-delay:300ms}
+.tagline.is-in .word:nth-child(7){transition-delay:360ms}
+.tagline.is-in .word:nth-child(8){transition-delay:420ms}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:#fff;border:1px solid #E2E2E2;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.review .stars{color:#C7922A;letter-spacing:2px;font-size:14px;line-height:20px}
+.review p{font-size:14px;line-height:20px;color:#555;flex:1}
+.review b{font-size:14px;line-height:20px}
+.review .who{font-size:12px;line-height:16px;color:var(--tx3);font-weight:500}
+.faq{max-width:800px}
+.faq details{border:1px solid var(--line);background:var(--bg2);border-radius:12px;margin-bottom:8px}
+.faq summary{list-style:none;cursor:pointer;padding:16px 24px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:20px;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 16px;color:var(--tx2);font-size:14px;line-height:20px}
+.contact{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:var(--bg2);position:relative;display:grid;place-items:center;padding:32px;text-align:center}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.9)}
+.map .shade{position:absolute;inset:0;background:rgba(36,48,56,.45)}
+.map .ph-map{position:relative;z-index:1;color:#fff;display:grid;gap:8px;justify-items:center}
+.map .ph-map svg.i{width:40px;height:40px}
+.map .ph-map b{font-size:16px;line-height:24px}
+.map .ph-map span{font-size:14px;line-height:20px;color:rgba(255,255,255,.88);max-width:280px}
+.cinfo{display:flex;flex-direction:column;gap:12px}
+.cbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.cbox b{display:block;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.cbox p,.cbox a{font-size:14px;line-height:20px;color:var(--tx2)}
+.cbox a{text-decoration:underline}
+.cta-row{display:flex;gap:8px;flex-wrap:wrap}
+footer{background:var(--bg1);border-top:1px solid var(--line);padding:64px 0 32px;color:var(--tx2);font-size:14px;line-height:20px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--tx);font-size:14px;line-height:20px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:8px}
+footer a:hover{color:var(--tx)}
+.fbrand{display:flex;align-items:center;gap:10px;color:var(--tx);font-weight:700;margin-bottom:16px}
+.fbrand .mark{width:32px;height:32px;border-radius:999px;background:var(--acc);color:var(--on);display:grid;place-items:center}
+.fbot{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;line-height:16px;color:var(--tx3)}
+.fbot a{text-decoration:underline;color:var(--tx)}
+.float{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:9999px;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;transition:transform .3s var(--ease)}
+.float:hover{transform:scale(1.06)}
+.float svg{width:32px;height:32px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv,.tagline .word{opacity:1;transform:none;transition:none}.cat,.card{transition:none}}
+@media (max-width:1080px){
+  nav.menu{display:none}
+  .hdr-cta{margin-left:auto}
+  .cats{grid-template-columns:repeat(3,1fr);row-gap:32px}
+  .benefits .wrap{grid-template-columns:repeat(3,1fr)}
+  .benefit:nth-child(4){box-shadow:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .reviews{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .topbar .wrap::-webkit-scrollbar{display:none}
+  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .hero h1{font-size:36px;line-height:40px}
+  .finder form{grid-template-columns:1fr}
+  .finder form .btn{width:100%}
+  .benefits .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0}
+  .benefits .wrap::-webkit-scrollbar{display:none}
+  .benefit{flex:0 0 72%;scroll-snap-align:start}
+  .benefit:nth-child(4){box-shadow:-1px 0 0 var(--line)}
+  section{padding:64px 0}
+  .sec-head{flex-direction:column;align-items:start;margin-bottom:32px;gap:8px}
+  .sec-head h2{font-size:24px;line-height:32px}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
+  .cat .c{width:72px;height:72px}
+  .cat .c svg.i{width:32px;height:32px}
+  .cat b{font-size:12px;line-height:16px;letter-spacing:0;text-transform:none}
+  .cat span{display:none}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 72%;scroll-snap-align:start}
+  .promos{grid-template-columns:1fr}
+  .promo{padding:24px;min-height:auto}
+  .promo>img{position:relative;width:100%;height:180px;border-radius:8px;margin-bottom:24px;order:-1}
+  .promo::after{display:none}
+  .promo .fade{display:none}
+  .promo h3{font-size:24px;line-height:32px}
+  .facts .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .fact{padding:16px 12px;align-items:start}
+  .fact:nth-child(3){box-shadow:none}
+  .fact:nth-child(n+3){border-top:1px solid #E2E2E2}
+  .fact svg.i{width:24px;height:24px}
+  .steps{grid-template-columns:1fr}
+  .step{padding:24px}
+  .tagline h2{font-size:28px;line-height:34px}
+  .contact{grid-template-columns:1fr}
+  .map{min-height:280px}
+  .fcols{grid-template-columns:1fr}
+  .cta-row .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16h14l-1.4-3.8A2 2 0 0 0 15.7 11H8.3a2 2 0 0 0-1.9 1.2Z"/><path d="M7 16v1.5M17 16v1.5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M8 11l1.2-3.2A1.5 1.5 0 0 1 10.6 7h2.8a1.5 1.5 0 0 1 1.4.8L16 11"/></symbol>
+ <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 3.5h6v2H9zM9 10h6M9 14h4"/></symbol>
+ <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6.5v2M12 15.5v2M6.5 12h2M15.5 12h2"/></symbol>
+ <symbol id="i-spring" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3"/><path d="M8 6h8M8 18h8"/><path d="M9 7c3 1.2 3 2.8 0 4s-3 2.8 0 4 3 2.8 0 4"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 4v3M12 4v3M15 4v3M9 17v3M12 17v3M15 17v3M4 9h3M4 12h3M4 15h3M17 9h3M17 12h3M17 15h3"/></symbol>
+ <symbol id="i-align" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="3.5"/><circle cx="16.5" cy="12" r="3.5"/><path d="M3 12h1M20 12h1M7.5 8.5V7M16.5 8.5V7M7.5 15.5V17M16.5 15.5V17"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.6 2.6L16.5 9"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 6 .9-4.3 4.2 1 5.9L12 16.8 6.7 19.4l1-5.9L3.4 9.3l6-.9Z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 3.5Z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</svg>
+<noscript><style>.rv{opacity:1;transform:none}.tagline .word{opacity:1}</style></noscript>
+
+<div class="demo" role="note">Prévia de demonstração feita por Lucas Emmanuel · <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">fale comigo no WhatsApp</a></div>
+
+<div class="topbar"><div class="wrap">
+ <span><svg class="i"><use href="#i-chat"/></svg>Orçamento pelo WhatsApp</span>
+ <span><svg class="i"><use href="#i-pin"/></svg>Rua Exemplo, 123 – Bairro, Belo Horizonte</span>
+ <span><svg class="i"><use href="#i-clock"/></svg>Seg a sex 8h–18h, sáb 8h–12h (exemplo)</span>
+</div></div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#topo"><span class="mark" aria-hidden="true"><svg class="i"><use href="#i-car"/></svg></span><span>Auto Mecânica Exemplo</span></a>
+  <nav class="menu" aria-label="Principal">
+   <a href="#topo" class="on" aria-current="page">Início</a>
+   <a href="#servicos">Serviços</a>
+   <a href="#como-funciona">Como funciona</a>
+   <a href="#avaliacoes">Avaliações</a>
+   <a href="#contato" class="hl">Contato</a>
+  </nav>
+  <a class="btn pri sm hdr-cta" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="topo">
+ <img class="bgimg" src="img/hero.jpg" alt="" width="1280" height="720" aria-hidden="true">
+ <div class="shade"></div>
+ <div class="wrap">
+  <span class="eyebrow"><svg class="i" style="width:16px;height:16px"><use href="#i-car"/></svg>Modelo de demonstração</span>
+  <h1>Oficina mecânica para o seu carro em <span>Belo Horizonte</span></h1>
+  <p class="sub">Revisão, freios, suspensão, troca de óleo, injeção eletrônica, alinhamento e balanceamento. Peça um orçamento pelo WhatsApp.</p>
+  <div class="proof"><span>Prévia padrão para oficinas mecânicas. Endereço, horário e avaliações desta página são de exemplo.</span></div>
+  <div class="finder" id="orcamento">
+   <h2>Peça o orçamento do seu carro</h2>
+   <form id="finder" novalidate>
+    <select id="f-serv" required aria-label="Serviço">
+     <option value="">Serviço</option>
+     <option>Revisão</option>
+     <option>Freios</option>
+     <option>Suspensão</option>
+     <option>Troca de óleo</option>
+     <option>Injeção eletrônica</option>
+     <option>Alinhamento e balanceamento</option>
+     <option>Outro</option>
+    </select>
+    <input id="f-mod" type="text" placeholder="Modelo do carro" aria-label="Modelo do carro (opcional)" maxlength="60">
+    <button class="btn pri" type="submit"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento</button>
+   </form>
+   <p class="err" role="alert">Escolha o serviço para montar sua mensagem.</p>
+  </div>
+ </div>
+ <span class="aicap">Imagens ilustrativas geradas por IA</span>
+</section>
+
+<div class="benefits"><div class="wrap">
+ <div class="benefit"><svg class="i"><use href="#i-chat"/></svg><div><b>Orçamento</b><span>Direto pelo WhatsApp</span></div></div>
+ <div class="benefit"><svg class="i"><use href="#i-car"/></svg><div><b>Seis serviços</b><span>Do óleo ao alinhamento</span></div></div>
+ <div class="benefit"><svg class="i"><use href="#i-pin"/></svg><div><b>Belo Horizonte</b><span>Endereço de exemplo</span></div></div>
+ <div class="benefit"><svg class="i"><use href="#i-clock"/></svg><div><b>Horário</b><span>Valores de exemplo</span></div></div>
+ <div class="benefit"><svg class="i"><use href="#i-check"/></svg><div><b>Loja física</b><span>Rua Exemplo, 123</span></div></div>
+</div></div>
+
+<section class="light" id="servicos">
+ <div class="wrap">
+  <div class="sec-head rv"><h2>Serviços por categoria</h2><p>Escolha o que o seu carro precisa e fale pelo WhatsApp.</p></div>
+  <div class="cats rv">
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-clip"/></svg></span><b>Revisão</b><span>Rotina do carro</span></a>
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-brake"/></svg></span><b>Freios</b><span>Pastilhas e discos</span></a>
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-spring"/></svg></span><b>Suspensão</b><span>Amortecedores</span></a>
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-drop"/></svg></span><b>Troca de óleo</b><span>Filtro e lubrificação</span></a>
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-chip"/></svg></span><b>Injeção eletrônica</b><span>Diagnóstico</span></a>
+   <a class="cat" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><span class="c"><svg class="i"><use href="#i-align"/></svg></span><b>Alinhamento</b><span>E balanceamento</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="light" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head rv"><h2>Serviços da oficina</h2><a href="#servicos">Ver categorias <svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-arrow"/></svg></a></div>
+  <div class="cards rv">
+   <article class="card"><div class="ph"><img src="img/revisao.jpg" alt="Mecânico examinando o motor de um carro durante a revisão (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Revisão</span><h3>Revisão</h3><p>Conferência da rotina do carro, com orçamento antes de qualquer serviço. Consulte o que se aplica ao seu modelo.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+   <article class="card"><div class="ph"><img src="img/freios.jpg" alt="Mecânico manuseando disco e pinça de freio (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Freios</span><h3>Freios</h3><p>Avaliação de pastilhas, discos e sistema de freio. O valor depende do modelo e do que a oficina encontrar.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+   <article class="card"><div class="ph"><img src="img/suspensao.jpg" alt="Mecânico trabalhando na suspensão de um carro elevado (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Suspensão</span><h3>Suspensão</h3><p>Amortecedores, molas e componentes da suspensão. Descreva o que você percebeu no carro pelo WhatsApp.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+   <article class="card"><div class="ph"><img src="img/oleo.jpg" alt="Troca de óleo com filtro ao lado da bandeja (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Óleo</span><h3>Troca de óleo</h3><p>Troca de óleo e filtro conforme a orientação da oficina para o seu carro. Peça o orçamento antes de autorizar.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+   <article class="card"><div class="ph"><img src="img/injecao.jpg" alt="Mecânico com aparelho de diagnóstico na injeção eletrônica (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Injeção</span><h3>Injeção eletrônica</h3><p>Diagnóstico eletrônico e avaliação da injeção. Informe o modelo e o que o carro apresenta.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+   <article class="card"><div class="ph"><img src="img/alinhamento.jpg" alt="Carro no equipamento de alinhamento e balanceamento (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy"></div><div class="body"><span class="tag">Direção</span><h3>Alinhamento e balanceamento</h3><p>Alinhamento e balanceamento para o carro andar estável. Confirme a disponibilidade com a oficina.</p><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div></article>
+  </div>
+  <p class="note rv"><svg class="i"><use href="#i-check"/></svg>Valores e prazos dependem do modelo e da avaliação. Peça o orçamento pelo WhatsApp.</p>
+ </div>
+</section>
+
+<section style="padding-bottom:40px">
+ <div class="wrap promos">
+  <div class="promo rv">
+   <img src="img/oficina.jpg" alt="Interior de oficina mecânica com carro no box (imagem ilustrativa gerada por IA)" width="1280" height="720" loading="lazy">
+   <div class="fade"></div>
+   <div class="in">
+    <small>Fale com a oficina</small>
+    <h3>Peça um orçamento <span>pelo WhatsApp</span></h3>
+    <p>Informe o modelo do carro e o que você precisa. A equipe confirma o atendimento e o que é possível fazer.</p>
+    <a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+   </div>
+  </div>
+  <div class="promo rv">
+   <img src="img/alinhamento.jpg" alt="Carro em equipamento de alinhamento (imagem ilustrativa gerada por IA)" width="900" height="900" loading="lazy">
+   <div class="fade"></div>
+   <div class="in">
+    <small>Revisão e alinhamento</small>
+    <h3>Agende uma <span>revisão</span></h3>
+    <p>Fale sobre revisão, freios, óleo ou alinhamento e balanceamento. Combine o horário diretamente pelo WhatsApp.</p>
+    <a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="facts"><div class="wrap">
+ <div class="fact"><svg class="i"><use href="#i-star"/></svg><div><b>Prévia padrão</b><span>Modelo de demonstração</span></div></div>
+ <div class="fact"><svg class="i"><use href="#i-pin"/></svg><div><b>Bairro (exemplo)</b><span>Rua Exemplo, 123</span></div></div>
+ <div class="fact"><svg class="i"><use href="#i-clock"/></svg><div><b>Horário (exemplo)</b><span>Seg a sex 8h–18h, sáb 8h–12h</span></div></div>
+ <a class="fact" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><div><b>WhatsApp</b><span>(31) 99524-6186</span></div></a>
+</div></div>
+
+<section id="como-funciona">
+ <div class="wrap">
+  <div class="sec-head rv"><h2>Como funciona</h2><p>Do primeiro contato até a conversa com a oficina.</p></div>
+  <div class="steps">
+   <div class="step rv"><div class="n">1</div><h3>Conte o que o carro precisa</h3><p>Chame no WhatsApp e informe o modelo e o serviço que você procura, como revisão, freios ou troca de óleo.</p></div>
+   <div class="step rv"><div class="n">2</div><h3>Avaliação e orçamento</h3><p>A oficina avalia o que é possível fazer e passa o orçamento antes de você autorizar qualquer serviço.</p></div>
+   <div class="step rv"><div class="n">3</div><h3>Combine o atendimento</h3><p>Confirme o horário, o prazo e a entrega do carro diretamente com a equipe.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="tagline" aria-label="Promessa">
+ <div class="wrap">
+  <div class="tagline-inner" id="tagline">
+   <h2>
+    <span class="word">Orçamento</span>
+    <span class="word">claro</span>
+    <span class="word">antes</span>
+    <span class="word">de</span>
+    <span class="word">qualquer</span>
+    <span class="word">serviço</span>
+    <span class="word">no</span>
+    <span class="word">seu carro</span>
+   </h2>
+  </div>
+ </div>
+</section>
+
+<section class="light" id="avaliacoes">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <h2>Avaliações dos clientes</h2>
+   <p>Avaliações de exemplo — aqui entram as avaliações reais do Google da sua oficina</p>
+  </div>
+  <div class="reviews rv">
+   <article class="review">
+    <span class="stars" aria-label="Cinco estrelas, avaliação de exemplo">★★★★★</span>
+    <p>Levei o carro para revisão e recebi o orçamento antes de autorizar o serviço. Tudo foi explicado com calma.</p>
+    <div><b>Camila R.</b><div class="who">Avaliação de exemplo</div></div>
+   </article>
+   <article class="review">
+    <span class="stars" aria-label="Cinco estrelas, avaliação de exemplo">★★★★★</span>
+    <p>Troca de pastilhas e conferência dos freios no mesmo dia. A equipe avisou o que precisava e o que podia esperar.</p>
+    <div><b>Roberto M.</b><div class="who">Avaliação de exemplo</div></div>
+   </article>
+   <article class="review">
+    <span class="stars" aria-label="Cinco estrelas, avaliação de exemplo">★★★★★</span>
+    <p>Fiz alinhamento e balanceamento. O carro ficou estável e o atendimento foi direto, sem enrolação.</p>
+    <div><b>Ana Paula S.</b><div class="who">Avaliação de exemplo</div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="duvidas" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head rv"><h2>Dúvidas frequentes</h2></div>
+  <div class="faq rv">
+   <details><summary>Como pedir um orçamento?</summary><p>Envie uma mensagem no WhatsApp com o modelo do carro e o serviço que você precisa. Dá para usar o formulário no topo da página para montar a mensagem.</p></details>
+   <details><summary>Quais serviços aparecem neste modelo?</summary><p>Revisão, freios, suspensão, troca de óleo, injeção eletrônica, alinhamento e balanceamento. Na prévia da sua oficina, entram os serviços reais dela.</p></details>
+   <details><summary>Qual é o valor do serviço?</summary><p>O valor depende do modelo e do que a oficina encontrar. Peça um orçamento à equipe antes de autorizar qualquer serviço. Esta prévia não exibe preços.</p></details>
+   <details><summary>Qual é o horário de atendimento?</summary><p>O horário desta página é de exemplo: de segunda a sexta, das 8h às 18h, e sábado das 8h às 12h. Na prévia da sua oficina, entra o horário real.</p></details>
+   <details><summary>Posso ir até o endereço?</summary><p>O endereço desta página é de exemplo: Rua Exemplo, 123, Bairro, Belo Horizonte. Na prévia da sua oficina, entra o endereço real, com o mapa.</p></details>
+   <details><summary>Esta página é o site oficial?</summary><p>Não. Esta é uma prévia de demonstração criada por Lucas Emmanuel, com nome, endereço e avaliações de exemplo. Não é o site oficial de uma oficina real.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head rv"><h2>Fale com a Auto Mecânica Exemplo</h2><p>Peça seu orçamento pelo WhatsApp. Endereço e horário abaixo são de exemplo.</p></div>
+  <div class="contact">
+   <div class="map rv">
+    <img src="img/oficina.jpg" alt="" width="1280" height="720" loading="lazy" aria-hidden="true">
+    <div class="shade"></div>
+    <div class="ph-map">
+     <svg class="i"><use href="#i-pin"/></svg>
+     <b>Aqui entra o mapa da sua oficina</b>
+     <span>O endereço desta prévia é de exemplo e não aponta para um local real.</span>
+    </div>
+   </div>
+   <div class="cinfo rv">
+    <div class="cbox"><b>Endereço (exemplo)</b><p>Rua Exemplo, 123 – Bairro, Belo Horizonte</p></div>
+    <div class="cbox"><b>Horário (exemplo)</b><p>Seg a sex 8h–18h, sáb 8h–12h (exemplo)</p></div>
+    <div class="cbox"><b>Contato</b><p>WhatsApp: <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">(31) 99524-6186</a></p></div>
+    <div class="cta-row"><a class="btn pri" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="fbrand"><span class="mark" aria-hidden="true"><svg class="i" style="width:16px;height:16px"><use href="#i-car"/></svg></span>Auto Mecânica Exemplo</div><p>Rua Exemplo, 123 – Bairro, Belo Horizonte<br>Endereço de exemplo. Não é uma oficina real.</p></div>
+   <div><h4>Serviços</h4><ul>
+    <li><a href="#servicos">Revisão</a></li>
+    <li><a href="#servicos">Freios</a></li>
+    <li><a href="#servicos">Suspensão</a></li>
+    <li><a href="#servicos">Troca de óleo</a></li>
+    <li><a href="#servicos">Injeção eletrônica</a></li>
+    <li><a href="#servicos">Alinhamento e balanceamento</a></li>
+   </ul></div>
+   <div><h4>Atendimento</h4><ul>
+    <li><a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">WhatsApp (31) 99524-6186</a></li>
+    <li><a href="#duvidas">Dúvidas frequentes</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+   </ul></div>
+   <div><h4>Oficina</h4><ul>
+    <li>Rua Exemplo, 123 – Bairro</li>
+    <li>Seg a sex 8h–18h, sáb 8h–12h (exemplo)</li>
+    <li>Belo Horizonte</li>
+   </ul></div>
+  </div>
+  <div class="fbot">
+   <span>Prévia de demonstração feita por Lucas Emmanuel. Não é o site oficial de uma oficina real. Fale comigo: <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">wa.me/5531995246186</a></span>
+   <span>Imagens ilustrativas geradas por IA.</span>
+  </div>
+ </div>
+</footer>
+
+<a class="float" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<script>
+(function(){
+ var WA='5531995246186';
+ var f=document.getElementById('finder'), box=document.getElementById('orcamento');
+ f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var serv=document.getElementById('f-serv').value, mod=document.getElementById('f-mod').value.trim();
+  if(!serv){box.classList.add('invalid');return;}
+  box.classList.remove('invalid');
+  var t='Olá! Vim pelo site e gostaria de um orçamento.\nServiço: '+serv+(mod?'\nModelo do carro: '+mod:'');
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
+ });
+ f.addEventListener('change', function(){
+  if(document.getElementById('f-serv').value) box.classList.remove('invalid');
+ });
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('.rv');
+ if(reduce||!('IntersectionObserver' in window)){
+  els.forEach(function(el){el.classList.add('in');});
+  var t=document.getElementById('tagline');
+  if(t) t.classList.add('is-in');
+ }else{
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'80px'});
+  els.forEach(function(el){io.observe(el);});
+  var tag=document.getElementById('tagline');
+  if(tag){
+   var tio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');tio.unobserve(e.target);}});
+   },{threshold:.4});
+   tio.observe(tag);
+  }
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},1800);
+ }
+})();
+</script>
+</body>
+</html>
