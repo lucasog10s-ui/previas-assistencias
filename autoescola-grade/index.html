@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Autoescola Exemplo BH · Prévia de demonstração</title>
+<meta name="description" content="Modelo de demonstração de site para autoescola (CFC) em Belo Horizonte: primeira habilitação A, B e AB, adição de categoria, reciclagem, aulas teóricas e práticas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231E56A0'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23fff'/%3E%3Cpath d='M8.5 14.5h15M16 18.2V24' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F9FC;
+  --bg2:#EDF2F8;
+  --brand:#1E56A0;
+  --brand2:#2D6CC0;
+  --brand3:#9CC0EC;
+  --brand-soft:#EBF3FC;
+  --accent:#F4B942;
+  --accent2:#E2A326;
+  --band:#234B82;
+  --ink:#182436;
+  --ink2:#4B5B70;
+  --ink3:#6B7C93;
+  --white:#FFFFFF;
+  --line:rgba(24,36,54,.12);
+  --shadow:0 12px 32px rgba(24,36,54,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Manrope,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;line-height:24px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{text-wrap:balance;font-weight:600;overflow-wrap:anywhere}
+p{text-wrap:pretty;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;width:100%}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+
+/* type */
+.h1{font-size:48px;line-height:1.05;font-weight:600}
+.h2{font-size:36px;line-height:40px;font-weight:600}
+.h3{font-size:30px;line-height:36px;font-weight:600}
+.h4{font-size:24px;line-height:32px;font-weight:600}
+.title{font-size:18px;line-height:28px;font-weight:600}
+.body{font-size:16px;line-height:24px;font-weight:400;color:var(--ink2)}
+.body-sm{font-size:14px;line-height:20px;font-weight:400;color:var(--ink2)}
+.caption{font-size:12px;line-height:16px;font-weight:600;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;
+  border:1.5px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease);
+}
+.btn:active{transform:scale(.98)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:#16427C}
+.btn-accent{background:var(--accent);color:var(--ink)}
+.btn-accent:hover{background:var(--accent2)}
+.btn-ghost{
+  background:transparent;color:#fff;border-color:rgba(255,255,255,.75)
+}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-outline{
+  background:transparent;color:var(--brand);border-color:var(--brand)
+}
+.btn-outline:hover{background:var(--brand-soft)}
+.btn-link{
+  background:transparent;color:var(--brand);padding:0;border:0;font-size:14px;line-height:20px;font-weight:600
+}
+.btn-link:hover{opacity:.8}
+.btn-sm{font-size:14px;line-height:20px;padding:8px 12px}
+
+/* banner */
+.demo-banner{
+  position:sticky;top:0;z-index:50;
+  background:#182436;color:#fff;
+  display:grid;place-items:center;
+  padding:8px 16px;text-align:center;
+  font-size:13px;line-height:18px;font-weight:500
+}
+.demo-banner a{color:#F4B942;text-decoration:underline;text-underline-offset:2px}
+
+/* header */
+.site-header{
+  position:absolute;left:0;right:0;z-index:20;
+  padding:16px 0
+}
+.header-grid{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:24px
+}
+.brand{
+  display:grid;grid-auto-flow:column;align-items:center;gap:10px;
+  color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase
+}
+.brand-icon{
+  width:36px;height:36px;border-radius:999px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  display:grid;place-items:center
+}
+.brand-icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav{
+  display:grid;grid-auto-flow:column;justify-content:center;gap:24px
+}
+.nav a{
+  color:rgba(255,255,255,.92);font-size:14px;line-height:20px;font-weight:500;
+  transition:opacity .3s var(--ease)
+}
+.nav a:hover,.nav a[aria-current="page"]{opacity:1;color:#fff}
+.menu-toggle{
+  display:none;width:40px;height:40px;border:0;border-radius:8px;
+  background:rgba(255,255,255,.18);color:#fff;cursor:pointer
+}
+
+/* hero */
+.hero{
+  position:relative;
+  min-height:640px;
+  display:grid;
+  align-items:end;
+  padding:120px 0 160px;
+  color:#fff;
+  overflow:hidden
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:center
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(95deg,rgba(15,28,48,.82) 0%,rgba(15,28,48,.58) 52%,rgba(15,28,48,.28) 100%)
+}
+.hero-content{
+  position:relative;z-index:1;
+  display:grid;gap:16px;max-width:660px
+}
+.hero-content h1{
+  font-size:56px;line-height:1.04;font-weight:700;
+  color:#fff
+}
+.hero-content p{color:rgba(255,255,255,.92);font-size:18px;line-height:28px;max-width:540px}
+.hero-actions{display:grid;grid-auto-flow:column;justify-content:start;gap:12px;margin-top:8px}
+
+/* curve + service cards overlap */
+.overlap-wrap{
+  position:relative;
+  margin-top:-96px;
+  padding-bottom:64px;
+  z-index:5
+}
+.overlap-wrap::before{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:55%;
+  background:var(--bg);
+  border-radius:80% 80% 0 0 / 48px 48px 0 0;
+  z-index:0
+}
+.cards-3{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px
+}
+.svc-card{
+  background:var(--white);
+  border-radius:16px;
+  padding:32px 24px;
+  box-shadow:var(--shadow);
+  display:grid;
+  gap:12px;
+  align-content:start;
+  transition:transform .5s var(--ease)
+}
+.svc-card:hover{transform:translateY(-4px)}
+.icon-line{
+  width:40px;height:40px;color:var(--brand);
+  display:grid;place-items:center
+}
+.icon-line svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* focus strip */
+.focus{
+  background:var(--white);
+  padding:64px 0 80px
+}
+.focus-head{
+  display:grid;gap:8px;margin-bottom:40px;text-align:center;justify-items:center
+}
+.focus-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0
+}
+.focus-item{
+  display:grid;gap:12px;justify-items:center;text-align:center;
+  padding:24px 20px;
+  border-right:1px solid var(--line)
+}
+.focus-item:last-child{border-right:0}
+.focus-item .icon-line{color:var(--brand2)}
+
+/* tagline reveal */
+.tagline{
+  padding:72px 0;
+  background:var(--brand-soft)
+}
+.tagline-inner{
+  max-width:760px;margin:0 auto;text-align:center
+}
+.tagline h2{
+  font-size:36px;line-height:42px;font-weight:600;color:var(--ink)
+}
+.tagline .word{
+  opacity:.3;transition:opacity .5s var(--ease);display:inline
+}
+.tagline.is-in .word{opacity:1}
+.tagline.is-in .word:nth-child(1){transition-delay:0ms}
+.tagline.is-in .word:nth-child(2){transition-delay:55ms}
+.tagline.is-in .word:nth-child(3){transition-delay:110ms}
+.tagline.is-in .word:nth-child(4){transition-delay:165ms}
+.tagline.is-in .word:nth-child(5){transition-delay:220ms}
+.tagline.is-in .word:nth-child(6){transition-delay:275ms}
+.tagline.is-in .word:nth-child(7){transition-delay:330ms}
+.tagline.is-in .word:nth-child(8){transition-delay:385ms}
+.tagline.is-in .word:nth-child(9){transition-delay:440ms}
+.tagline.is-in .word:nth-child(10){transition-delay:495ms}
+.tagline.is-in .word:nth-child(11){transition-delay:550ms}
+.tagline.is-in .word:nth-child(12){transition-delay:605ms}
+.tagline.is-in .word:nth-child(13){transition-delay:660ms}
+
+/* gallery / structure */
+.gallery{
+  background:var(--band);
+  padding:80px 0
+}
+.gallery-head{
+  display:grid;gap:8px;margin-bottom:40px;text-align:center;justify-items:center;color:#fff
+}
+.gallery-head .caption{color:var(--accent)}
+.gallery-head h2{color:#fff;font-size:30px;line-height:36px}
+.cards-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px
+}
+.g-card{
+  background:var(--white);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-rows:auto 1fr;
+  transition:transform .5s var(--ease)
+}
+.g-card:hover{transform:translateY(-4px)}
+.g-card figure{aspect-ratio:4/3;overflow:hidden;margin:0}
+.g-card img{width:100%;height:100%;object-fit:cover}
+.g-card .body-box{
+  display:grid;gap:12px;padding:24px;align-content:start
+}
+
+/* reviews & bh location */
+.reviews{
+  background:var(--white);
+  padding:72px 0
+}
+.reviews-head{
+  display:grid;gap:8px;margin-bottom:36px;text-align:center;justify-items:center
+}
+.rating-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);
+  font-size:13px;font-weight:600
+}
+.stars{color:#E59A00;letter-spacing:1px;font-size:15px}
+.rev-card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  display:grid;gap:10px;align-content:start
+}
+.rev-author{
+  font-size:13px;font-weight:600;color:var(--ink3)
+}
+.loc-strip{
+  margin-top:32px;
+  background:var(--brand-soft);
+  border-radius:16px;
+  padding:24px 28px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  align-items:start
+}
+.loc-item{display:grid;gap:4px}
+.loc-item strong{font-size:15px;color:var(--ink)}
+
+/* contact strip */
+.contact{
+  background:var(--bg);
+  padding:64px 0
+}
+.contact-box{
+  display:grid;
+  grid-template-columns:1.2fr auto;
+  gap:24px;
+  align-items:center;
+  background:var(--white);
+  border-radius:16px;
+  padding:32px;
+  box-shadow:var(--shadow)
+}
+.contact-box p{margin-top:8px}
+
+/* footer */
+.site-footer{
+  background:var(--bg2);
+  padding:32px 0;
+  border-top:1px solid var(--line)
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:center
+}
+.footer-grid p{font-size:13px;line-height:18px;color:var(--ink3)}
+.footer-grid a{color:var(--brand);font-weight:600}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.tagline .word{opacity:1;transform:none}
+}
+
+/* mobile */
+@media (max-width:900px){
+  .header-grid{grid-template-columns:auto auto;justify-content:space-between}
+  .nav,.header-cta{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .nav.open{
+    display:grid;grid-auto-flow:row;justify-content:stretch;
+    position:fixed;inset:0;z-index:40;
+    background:rgba(24,36,54,.95);backdrop-filter:blur(12px);
+    padding:96px 32px;gap:24px;align-content:start
+  }
+  .nav.open a{font-size:24px;line-height:32px;color:#fff}
+  .hero{min-height:560px;padding:112px 0 140px}
+  .hero-content h1{font-size:40px}
+  .hero-actions{grid-auto-flow:row;justify-content:stretch}
+  .hero-actions .btn{width:100%}
+  .cards-3{grid-template-columns:1fr;gap:16px}
+  .overlap-wrap{margin-top:-72px}
+  .focus-grid{grid-template-columns:1fr 1fr}
+  .focus-item{border-right:0;border-bottom:1px solid var(--line)}
+  .focus-item:nth-child(odd){border-right:1px solid var(--line)}
+  .focus-item:nth-last-child(-n+2){border-bottom:0}
+  .cards-gallery{grid-template-columns:1fr}
+  .loc-strip{grid-template-columns:1fr}
+  .contact-box{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .h1{font-size:36px}
+  .tagline h2{font-size:28px;line-height:34px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .focus-grid{grid-template-columns:1fr}
+  .focus-item,.focus-item:nth-child(odd){border-right:0;border-bottom:1px solid var(--line)}
+  .focus-item:last-child{border-bottom:0}
+  .hero-content h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="demo-banner">
+  Prévia de demonstração feita por Lucas Emmanuel ·
+  <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">fale comigo no WhatsApp</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="#inicio" aria-label="Autoescola Exemplo BH">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.5 11h17M12 14.2V21"/></svg>
+      </span>
+      Autoescola Exemplo BH
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" aria-current="page">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Aulas</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-accent btn-sm header-cta" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" id="menuBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="img/hero.jpg" alt="" width="1600" height="900">
+    </div>
+    <div class="wrap hero-content">
+      <p class="caption" style="color:var(--accent)">Modelo de demonstração · CFC em Belo Horizonte</p>
+      <h1>Tire sua CNH com calma e segurança em BH</h1>
+      <p>Primeira habilitação (A, B e AB), adição ou mudança de categoria e reciclagem, com aulas teóricas e práticas acompanhadas de perto.</p>
+      <div class="hero-actions">
+        <a class="btn btn-brand" href="#servicos">Ver serviços</a>
+        <a class="btn btn-ghost" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlap-wrap" id="servicos" aria-label="Serviços">
+    <div class="wrap">
+      <div class="cards-3">
+        <article class="svc-card reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="3"/><circle cx="11" cy="15" r="2.5"/><path d="M8 21c.8-1.6 1.8-2.2 3-2.2s2.2.6 3 2.2"/><path d="M18 13h6M18 17h5"/></svg>
+          </div>
+          <h3 class="title">Primeira habilitação (A, B e AB)</h3>
+          <p class="body-sm">Acompanhamento completo para moto, carro ou as duas categorias juntas, da matrícula às provas do Detran-MG.</p>
+          <a class="btn btn-outline btn-sm" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Pedir informações</a>
+        </article>
+        <article class="svc-card reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 11v10M11 16h10"/></svg>
+          </div>
+          <h3 class="title">Adição e mudança de categoria</h3>
+          <p class="body-sm">Inclua moto ou carro na sua CNH atual ou faça a mudança de categoria com agenda organizada e suporte em cada etapa.</p>
+          <a class="btn btn-outline btn-sm" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Consultar etapas</a>
+        </article>
+        <article class="svc-card reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M24 14a8 8 0 1 0 1.4 6"/><path d="M24 8v6h-6"/></svg>
+          </div>
+          <h3 class="title">Reciclagem e aulas extras</h3>
+          <p class="body-sm">Curso de reciclagem para condutores e aulas práticas de reforço para quem já é habilitado e quer dirigir com mais segurança.</p>
+          <a class="btn btn-outline btn-sm" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="focus" id="diferenciais">
+    <div class="wrap">
+      <div class="focus-head reveal">
+        <p class="caption">Como funcionam as aulas</p>
+        <h2 class="h3">Formação prática, clara e no seu ritmo</h2>
+        <p class="body" style="max-width:560px">Quatro pilares pensados para o aluno aprender de verdade, sem pressa e com suporte direto da secretaria.</p>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-item reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="2.5"/><path d="M6.5 14.5h19M16 18.5V26"/></svg>
+          </div>
+          <h3 class="title">Aulas práticas</h3>
+          <p class="body-sm">Frota revisada e instrutores pacientes para carro e moto, do básico à baliza e trânsito real.</p>
+          <a class="btn-link" href="#contato">Tirar dúvidas</a>
+        </article>
+        <article class="focus-item reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="16" rx="2"/><path d="M10 26h12M16 23v3"/><path d="M10 13h12M10 17h8"/></svg>
+          </div>
+          <h3 class="title">Aulas teóricas</h3>
+          <p class="body-sm">Legislação, direção defensiva e primeiros socorros explicados de forma objetiva para a prova.</p>
+          <a class="btn-link" href="#contato">Tirar dúvidas</a>
+        </article>
+        <article class="focus-item reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 2"/></svg>
+          </div>
+          <h3 class="title">Agendamento simples</h3>
+          <p class="body-sm">Horários combinados conforme a sua rotina de trabalho ou estudo, sem complicação.</p>
+          <a class="btn-link" href="#contato">Tirar dúvidas</a>
+        </article>
+        <article class="focus-item reveal">
+          <div class="icon-line" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8 18l4 4 12-12"/><circle cx="16" cy="16" r="12"/></svg>
+          </div>
+          <h3 class="title">Suporte no Detran-MG</h3>
+          <p class="body-sm">Orientação clara sobre exames médico e psicotécnico, prazos e marcação das provas.</p>
+          <a class="btn-link" href="#contato">Tirar dúvidas</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tagline" aria-label="Promessa">
+    <div class="wrap">
+      <div class="tagline-inner" id="tagline">
+        <h2>
+          <span class="word">Da</span>
+          <span class="word">primeira</span>
+          <span class="word">aula</span>
+          <span class="word">até</span>
+          <span class="word">a</span>
+          <span class="word">carteira</span>
+          <span class="word">na</span>
+          <span class="word">mão,</span>
+          <span class="word">com</span>
+          <span class="word">clareza</span>
+          <span class="word">em</span>
+          <span class="word">cada</span>
+          <span class="word">etapa</span>
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="estrutura">
+    <div class="wrap">
+      <div class="gallery-head reveal">
+        <p class="caption">Aulas teóricas e práticas</p>
+        <h2>Como o aluno aprende por aqui</h2>
+      </div>
+      <div class="cards-gallery">
+        <article class="g-card reveal">
+          <figure>
+            <img src="img/praticas.jpg" alt="Aluna em aula prática de direção de carro com instrutor ao lado" width="800" height="600" loading="lazy">
+          </figure>
+          <div class="body-box">
+            <h3 class="title">Aulas práticas de carro (Cat. B)</h3>
+            <p class="body-sm">Treino progressivo em vias de BH, controle de embreagem, baliza e percurso de exame.</p>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Quero categoria B</a>
+          </div>
+        </article>
+        <article class="g-card reveal">
+          <figure>
+            <img src="img/moto.jpg" alt="Aluno praticando percurso de moto com cones na pista de treinamento" width="800" height="600" loading="lazy">
+          </figure>
+          <div class="body-box">
+            <h3 class="title">Pista e aulas de moto (Cat. A)</h3>
+            <p class="body-sm">Equilíbrio, prancha, cones e curvas praticados com orientação constante na pista.</p>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Quero categoria A</a>
+          </div>
+        </article>
+        <article class="g-card reveal">
+          <figure>
+            <img src="img/teoricas.jpg" alt="Sala de aula teórica de autoescola com instrutor explicando placas de trânsito" width="800" height="600" loading="lazy">
+          </figure>
+          <div class="body-box">
+            <h3 class="title">Aulas teóricas e simulados</h3>
+            <p class="body-sm">Sala climatizada, material atualizado e revisões voltadas para passar de primeira na prova.</p>
+            <a class="btn btn-outline btn-sm" href="#contato">Ver turmas</a>
+          </div>
+        </article>
+      </div>
+      <p class="caption" style="text-align:center;margin-top:24px;color:rgba(255,255,255,.85)">Imagens ilustrativas geradas por IA</p>
+    </div>
+  </section>
+
+  <section class="reviews" id="avaliacoes">
+    <div class="wrap">
+      <div class="reviews-head reveal">
+        <span class="rating-pill"><span class="stars" aria-hidden="true">★★★★★</span> Exemplo · Avaliações no Google</span>
+        <h2 class="h3">O espaço para as avaliações reais da sua autoescola</h2>
+        <p class="body" style="max-width:560px">Na versão final, esta seção exibe a nota e os comentários reais dos alunos no Google. Os cartões abaixo são apenas ilustrativos.</p>
+      </div>
+      <div class="cards-3">
+        <article class="rev-card reveal">
+          <div class="stars" aria-label="5 estrelas de exemplo">★★★★★</div>
+          <p class="body-sm">“Exemplo de depoimento: instrutores muito pacientes, atendimento rápido pelo WhatsApp e passei de primeira na prova prática.”</p>
+          <p class="rev-author">Aluno Exemplo · Primeira habilitação AB</p>
+        </article>
+        <article class="rev-card reveal">
+          <div class="stars" aria-label="5 estrelas de exemplo">★★★★★</div>
+          <p class="body-sm">“Exemplo de depoimento: tudo muito bem explicado desde a matrícula. Carros novos e horários fáceis de encaixar na semana.”</p>
+          <p class="rev-author">Aluna Exemplo · Categoria B</p>
+        </article>
+        <article class="rev-card reveal">
+          <div class="stars" aria-label="5 estrelas de exemplo">★★★★★</div>
+          <p class="body-sm">“Exemplo de depoimento: fiz adição de categoria A e a equipe acompanhou cada etapa no Detran sem dor de cabeça.”</p>
+          <p class="rev-author">Aluno Exemplo · Adição de categoria</p>
+        </article>
+      </div>
+
+      <div class="loc-strip reveal">
+        <div class="loc-item">
+          <p class="caption">Endereço (exemplo)</p>
+          <strong>Bairro Exemplo · Belo Horizonte, MG</strong>
+          <p class="body-sm">No site final, colocamos o endereço real, referência e botão direto para o Google Maps.</p>
+        </div>
+        <div class="loc-item">
+          <p class="caption">Atendimento (exemplo)</p>
+          <strong>Horário da sua autoescola</strong>
+          <p class="body-sm">Exibimos os dias e horários reais da secretaria e das aulas práticas.</p>
+        </div>
+        <div class="loc-item">
+          <p class="caption">WhatsApp direto</p>
+          <strong>Orçamento e matrícula em 1 clique</strong>
+          <p class="body-sm">Todos os botões levam o futuro aluno direto para a conversa no WhatsApp do seu CFC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div>
+          <p class="caption">Contato</p>
+          <h2 class="h4">Quer um site assim para a sua autoescola em BH?</h2>
+          <p class="body">Esta página é um modelo de demonstração. Fale com Lucas Emmanuel para adaptar o layout às cores, fotos, avaliações reais e serviços do seu CFC.</p>
+        </div>
+        <a class="btn btn-brand" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p>Autoescola Exemplo BH · modelo de demonstração · Imagens ilustrativas geradas por IA<br>Prévia feita por Lucas Emmanuel · não é o site oficial de uma autoescola real</p>
+    <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn');
+  var nav=document.getElementById('nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open?'true':'false');
+      btn.setAttribute('aria-label', open?'Fechar menu':'Abrir menu');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        btn.setAttribute('aria-label','Abrir menu');
+      });
+    });
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals=document.querySelectorAll('.reveal');
+  if(reduce){
+    reveals.forEach(function(el){el.classList.add('in')});
+    var t=document.getElementById('tagline');
+    if(t) t.classList.add('is-in');
+  }else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){io.observe(el)});
+    var tag=document.getElementById('tagline');
+    if(tag){
+      var tio=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){e.target.classList.add('is-in');tio.unobserve(e.target)}
+        });
+      },{threshold:.4});
+      tio.observe(tag);
+    }
+  }else{
+    reveals.forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>
