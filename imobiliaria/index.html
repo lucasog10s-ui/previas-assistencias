@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Residencial Exemplo · Prévia de demonstração</title>
+<meta name="description" content="Modelo de demonstração de site para imobiliária e lançamento residencial: conceito, plantas, lazer, localização e ficha técnica. Dados de exemplo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1f1e'/%3E%3Cpath d='M8 25V12l8-6 8 6v13z' fill='none' stroke='%23d4aa62' stroke-width='2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1716;--night2:#0f2322;
+  --cream:#f4f1ea;--cream2:#ebe7dd;--card:#fbf9f4;
+  --ink:#1a1f1d;--ink2:#58605b;--ink3:#8a908b;
+  --line:rgba(26,31,29,.12);
+  --gold:#d4aa62;--gold2:#e4c486;--gold-ink:#8d6a2b;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --banner-h:34px;--nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--banner-h) + var(--nav-h))}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,li{overflow-wrap:anywhere}
+p{text-wrap:pretty} h2{text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.demo-banner{position:sticky;top:0;z-index:60;background:#0a0a0a;padding:8px 16px;text-align:center;font-size:13px;line-height:18px;color:#fff}
+.demo-banner a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* nav */
+.site-bar{position:fixed;left:0;right:0;top:var(--banner-h);z-index:50;transition:background .5s var(--ease),border-color .5s var(--ease);border-bottom:1px solid transparent;color:#f2eee4}
+.site-bar.solid{background:rgba(11,23,22,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--nav-h);max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;line-height:16px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.brand span{display:none;padding-left:12px;border-left:1px solid rgba(255,255,255,.3);font-size:9px;letter-spacing:.2em;color:rgba(242,238,228,.65);font-weight:400}
+.nav{display:none;gap:26px;font-size:10.5px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,238,228,.78)}
+.nav a{transition:color .3s} .nav a:hover{color:#fff}
+.bar-right{display:flex;align-items:center;gap:8px}
+.pill-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e08;border-radius:999px;font-weight:600;font-size:10.5px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .35s;box-shadow:0 6px 20px rgba(212,170,98,.18)}
+.pill-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,170,98,.35);filter:brightness(1.05)}
+.pill-gold:active{transform:scale(.97)}
+.pill-gold svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.pill-gold:hover svg{transform:translateX(3px)}
+.burger{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:15px;height:1.5px;background:#fff;border-radius:2px;position:relative;content:"";transition:transform .3s var(--ease),background .3s}
+.burger span::before{position:absolute;top:-5px} .burger span::after{position:absolute;top:5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+.nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:12px;right:12px;top:calc(var(--nav-h) + 4px);background:rgba(11,23,22,.96);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;font-size:12px}
+.nav.open a{padding:14px;border-radius:10px} .nav.open a:hover{background:rgba(255,255,255,.06)}
+
+/* hero */
+.hero{position:relative;min-height:760px;background:var(--night);color:#f2eee4;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.hero-img{position:absolute;left:0;right:0;top:0;height:72%;z-index:-2;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.04)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,23,22,.35) 0,rgba(11,23,22,0) 22%,rgba(11,23,22,0) 38%,rgba(11,23,22,.78) 66%,var(--night) 86%)}
+.hero-body{display:grid;gap:26px;padding-top:120px;padding-bottom:22px}
+.pill-out{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:10px;line-height:14px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.85);background:rgba(255,255,255,.04)}
+.pill-out::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(212,170,98,.55);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(212,170,98,0)}100%{box-shadow:0 0 0 0 rgba(212,170,98,0)}}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(72px,19vw,200px);line-height:.92;letter-spacing:-.02em;margin-top:16px;color:#f6f1e6}
+.hero .nb{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,5.4vw,36px);line-height:1.1;color:rgba(242,238,228,.82);margin-top:10px}
+.hero-right{max-width:360px}
+.hero-right p{font-size:14px;line-height:22px;color:rgba(242,238,228,.78)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:20px}
+.hero-actions .pill-gold{padding:13px 20px;font-size:11px}
+.tl{display:inline-flex;align-items:center;gap:8px;font-size:11px;line-height:16px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;position:relative;padding-bottom:3px}
+.tl::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:22px;background:currentColor;opacity:.7;transition:width .4s var(--ease)}
+.tl:hover::after{width:100%}
+.tl svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticker{border-top:1px solid rgba(255,255,255,.12);padding:14px 0 16px;font-size:9.5px;line-height:14px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,238,228,.62)}
+.ticker .wrap{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.ticker .it{display:flex;flex-wrap:wrap;gap:6px 16px}
+.ticker .it span+span::before{content:"·";margin-right:16px;color:var(--gold)}
+@media (max-width:719px){.ticker .it{flex-direction:column;gap:4px}.ticker .it span+span::before{content:none}}
+.ticker .cnt{color:var(--gold2)}
+
+/* light sections */
+section.s{padding:84px 0}
+.eyebrow{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:500;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,9.5vw,68px);line-height:1;letter-spacing:-.015em;margin-top:18px}
+.h2 em{font-style:italic;font-weight:400;color:var(--gold-ink)}
+.lead{font-size:16px;line-height:26px;color:var(--ink2);max-width:520px}
+.note{font-size:12px;line-height:17px;color:var(--ink3);margin-top:18px}
+.two{display:grid;gap:30px;margin-top:6px}
+.pillars{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.pillar{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pillar b{font-family:var(--serif);font-size:26px;line-height:28px;color:var(--gold-ink);font-weight:500}
+.pillar h3{font-size:17px;line-height:24px;font-weight:600}
+.pillar p{grid-column:2;font-size:14px;line-height:22px;color:var(--ink2)}
+
+.plans{display:grid;gap:16px;margin-top:40px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.plan:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(40,35,20,.09)}
+.plan-img{position:relative;background:var(--cream2);border-radius:12px;padding:22px;margin-bottom:18px}
+.plan-img svg{width:100%;height:auto;stroke:#9c9686;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tagx{position:absolute;top:10px;left:10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;background:#fff;border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.plan h3{font-family:var(--serif);font-size:28px;line-height:30px;font-weight:500}
+.plan p{font-size:14px;line-height:21px;color:var(--ink2);margin:6px 0 16px}
+.plan .tl{color:var(--gold-ink)}
+
+.dark{background:var(--night);color:#f2eee4;border-radius:28px;margin:0 12px;padding:72px 0}
+.dark .eyebrow{color:var(--gold2)} .dark .h2 em{color:var(--gold2)} .dark .lead{color:rgba(242,238,228,.7)}
+.lzs{display:grid;gap:0;margin-top:42px;border-top:1px solid rgba(255,255,255,.12)}
+.lz{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.lz i{grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,170,98,.5);display:grid;place-items:center}
+.lz svg{width:19px;height:19px;stroke:var(--gold2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lz h3{font-size:17px;line-height:24px;font-weight:600}
+.lz p{font-size:14px;line-height:21px;color:rgba(242,238,228,.65)}
+
+.locs{display:grid;gap:30px;margin-top:40px}
+.map{position:relative;border-radius:18px;overflow:hidden;background:var(--cream2);border:1px solid var(--line);aspect-ratio:4/3}
+.map svg{width:100%;height:100%}
+.map .tagx{top:12px;left:12px}
+.loc-list{list-style:none;border-top:1px solid var(--line)}
+.loc-list li{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:22px}
+.loc-list b{font-family:var(--serif);font-size:22px;line-height:22px;font-weight:500;color:var(--gold-ink);white-space:nowrap}
+
+.fich{display:grid;margin-top:36px;border-top:1px solid var(--line)}
+.rw{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rw dt{font-size:11px;line-height:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.rw dd{font-size:15px;line-height:22px;text-align:right}
+
+.faq{display:grid;gap:10px;margin-top:34px;max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:15px;line-height:22px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:20px;color:var(--gold-ink);flex:none;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;font-size:14px;line-height:22px;color:var(--ink2)}
+
+.final{text-align:center;padding:96px 0}
+.final .h2{margin-top:0}
+.final .lead{margin:16px auto 28px;color:rgba(242,238,228,.7)}
+.final .eyebrow{justify-content:center;margin-bottom:18px}
+.final .eyebrow::after{content:"";width:28px;height:1px;background:currentColor}
+
+footer{padding:44px 0 48px}
+.foot{display:grid;gap:22px}
+.foot .brand{color:var(--ink);font-size:12px}
+.contact{display:grid;gap:8px;font-size:13px;line-height:19px;color:var(--ink2)}
+.contact b{color:var(--ink);font-weight:600}
+.legal{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:18px;color:var(--ink3)}
+
+/* efeitos de entrada */
+.js .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.js .ln>span{display:block;transform:translateY(112%);animation:lnUp 1.2s var(--ease) both}
+.js .ln.d1>span{animation-delay:.25s} .js .ln.d2>span{animation-delay:.4s}
+@keyframes lnUp{to{transform:none}}
+.js .anim-in{opacity:0;transform:translateY(16px);animation:fadeUp .95s var(--ease) both}
+.js .anim-in.t1{animation-delay:.15s} .js .anim-in.t2{animation-delay:.7s} .js .anim-in.t3{animation-delay:.85s} .js .anim-in.t4{animation-delay:1s} .js .anim-in.t0{animation-delay:.05s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.js .hero-img img{animation:heroZoom 2.4s var(--ease) both,kb 32s ease-in-out 2.4s infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.2);filter:blur(10px)}to{transform:scale(1.04);filter:none}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+.js.fx-done .ln>span,.js.fx-done .anim-in{opacity:1;transform:none;animation:none}
+.js .rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+@media (min-width:720px){
+  :root{--nav-h:72px}
+  .bar{padding:0 32px} .wrap{padding:0 32px}
+  .brand span{display:block}
+  .hero-body{grid-template-columns:1fr auto;align-items:end;gap:40px;padding-bottom:30px}
+  .hero-right{padding-bottom:10px}
+  .hero{min-height:clamp(660px,56vw,900px)}
+  .hero-img{height:100%}
+  .hero-img img{object-position:50% 25%}
+  .hero::before{background:linear-gradient(180deg,rgba(11,23,22,.35) 0,rgba(11,23,22,0) 20%,rgba(11,23,22,0) 52%,rgba(11,23,22,.7) 80%,var(--night) 100%)}
+  .hero h1{font-size:clamp(110px,13vw,200px)}
+  .ticker{font-size:10px}
+  .two{grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .lzs{grid-template-columns:repeat(3,1fr);column-gap:36px}
+  .locs{grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .fich{grid-template-columns:1fr 1fr;column-gap:64px}
+  .foot{grid-template-columns:1fr 1fr;align-items:start}
+  .dark{margin:0 20px;border-radius:36px;padding:100px 0}
+  section.s{padding:110px 0}
+}
+@media (min-width:980px){
+  .nav{display:flex} .burger{display:none}
+}
+@media (min-width:1100px){ .nav{gap:30px} }
+@media (max-width:979px) and (min-width:720px){ .pill-gold.nav-cta{display:inline-flex} }
+@media (max-width:420px){
+  .pill-gold.nav-cta{padding:9px 14px;font-size:10px;letter-spacing:.1em}
+  .brand{font-size:11px;letter-spacing:.2em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .anim-in{opacity:1;transform:none;filter:none}
+  .js .ln>span{transform:none}
+  .js .hero-img img{transform:scale(1.04);filter:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner"><a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Prévia de demonstração feita por Lucas Emmanuel</a></div>
+
+<header class="site-bar" id="bar">
+  <div class="bar">
+    <a class="brand" href="#inicio" aria-label="Residencial Exemplo">Exemplo<span>Bairro de exemplo</span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#conceito">Conceito</a>
+      <a href="#plantas">Plantas</a>
+      <a href="#lazer">Lazer</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#ficha">Ficha técnica</a>
+    </nav>
+    <div class="bar-right">
+      <a class="pill-gold nav-cta" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Agendar visita</a>
+      <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-img"><img src="img/torre.jpg" width="1280" height="720" alt="Torre residencial ao entardecer, imagem ilustrativa gerada por IA" fetchpriority="high"></div>
+  <div class="wrap hero-body">
+    <div class="hero-left">
+      <span class="pill-out anim-in t0">Lançamento</span>
+      <h1><span class="sr">Residencial </span><span class="ln d1"><span>Exemplo</span></span></h1>
+      <p class="nb anim-in t1">Bairro de exemplo</p>
+    </div>
+    <div class="hero-right">
+      <p class="anim-in t2">Texto de exemplo para a descrição do empreendimento. Aqui entram duas ou três linhas sobre o conceito do projeto.</p>
+      <div class="hero-actions anim-in t3">
+        <a class="pill-gold" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Agendar visita ao decorado <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="tl" href="#plantas">Ver plantas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="ticker anim-in t4"><div class="wrap">
+    <div class="it"><span>00 unidades</span><span>0 por andar</span><span>Entrega de exemplo</span></div>
+    <div class="cnt">00 / 00 · exemplo</div>
+  </div></div>
+</section>
+
+<section class="s" id="conceito"><div class="wrap">
+  <div class="two">
+    <div class="rv"><div class="eyebrow">Conceito</div><h2 class="h2">Um lugar para <em>morar bem</em></h2></div>
+    <div class="rv d1"><p class="lead">Texto de exemplo para o conceito do empreendimento: arquitetura, paisagismo e a forma de viver que o projeto propõe. Nenhuma informação aqui é de um lançamento real.</p></div>
+  </div>
+  <div class="pillars">
+    <div class="pillar rv"><b>01</b><h3>Arquitetura (exemplo)</h3><p>Descrição de exemplo sobre o projeto arquitetônico.</p></div>
+    <div class="pillar rv d1"><b>02</b><h3>Paisagismo (exemplo)</h3><p>Descrição de exemplo sobre áreas verdes e varandas.</p></div>
+    <div class="pillar rv d2"><b>03</b><h3>Acabamento (exemplo)</h3><p>Descrição de exemplo sobre materiais e entrega das unidades.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="plantas" style="padding-top:20px"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Plantas</div><h2 class="h2">Tipologias <em>de exemplo</em></h2>
+  <p class="lead" style="margin-top:14px">Plantas e metragens ilustrativas, sem valor real. Peça as plantas do seu empreendimento pelo WhatsApp.</p></div>
+  <div class="plans"><article class="plan rv d1"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Tipo A (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="plan rv d2"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Tipo B (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="plan rv d3"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Cobertura (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
+</div></section>
+
+<section class="dark" id="lazer"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Lazer</div><h2 class="h2">Áreas comuns <em>de exemplo</em></h2>
+  <p class="lead" style="margin-top:14px">Lista ilustrativa de áreas de lazer. Cada empreendimento define a sua.</p></div>
+  <div class="lzs"><div class="lz rv d1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2 0 2 1.5 4.5 1.5S10 17 12 17s2.5 1.5 4.5 1.5S19 17 21 17M3 13c2 0 2 1.5 4.5 1.5S10 13 12 13s2.5 1.5 4.5 1.5S19 13 21 13M8 11V5a2 2 0 0 1 4 0M13 11V5a2 2 0 0 1 4 0M8 8h5"/></svg></i><h3>Piscina (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div><div class="lz rv d2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></i><h3>Academia (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div><div class="lz rv d3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg></i><h3>Spa e sauna (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div><div class="lz rv d1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></i><h3>Espaço kids (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div><div class="lz rv d2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V10l7-6 7 6v10M9 20v-6h6v6"/></svg></i><h3>Terraço (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div><div class="lz rv d3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 20h8"/></svg></i><h3>Salão gourmet (exemplo)</h3><p>Descrição de exemplo para a área de lazer.</p></div></div>
+</div></section>
+
+<section class="s" id="localizacao"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Localização</div><h2 class="h2">Tudo por <em>perto</em></h2></div>
+  <div class="locs">
+    <div class="map rv" role="img" aria-label="Mapa ilustrativo de exemplo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ebe7dd"/><g fill="none" stroke="#d7d1c2" stroke-width="10" stroke-linecap="round"><path d="M-10 90 C100 70 200 120 410 80"/><path d="M60 -10 C80 100 140 200 120 310"/><path d="M260 -10 C250 90 300 190 330 310"/><path d="M-10 220 C120 200 250 250 410 210"/></g><path d="M300 20h80v70h-80z" fill="#d9e0cf"/><circle cx="196" cy="150" r="26" fill="rgba(212,170,98,.25)"/><circle cx="196" cy="150" r="9" fill="#b98a3a"/><circle cx="196" cy="150" r="3.5" fill="#fff"/></svg><span class="tagx">Mapa de exemplo</span></div>
+    <div class="rv d1"><ul class="loc-list"><li><span>Parque de exemplo</span><b>00 min</b></li><li><span>Escola de exemplo</span><b>00 min</b></li><li><span>Mercado de exemplo</span><b>00 min</b></li><li><span>Shopping de exemplo</span><b>00 min</b></li><li><span>Hospital de exemplo</span><b>00 min</b></li></ul><p class="note">Distâncias e locais de exemplo. Bairro fictício.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="ficha" style="padding-top:20px"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Ficha técnica</div><h2 class="h2">Em <em>números</em> de exemplo</h2></div>
+  <dl class="fich"><div class="rw rv"><dt>Incorporadora</dt><dd>Nome de exemplo</dd></div><div class="rw rv"><dt>Arquitetura</dt><dd>Nome de exemplo</dd></div><div class="rw rv"><dt>Paisagismo</dt><dd>Nome de exemplo</dd></div><div class="rw rv"><dt>Unidades</dt><dd>00 (exemplo)</dd></div><div class="rw rv"><dt>Pavimentos</dt><dd>00 (exemplo)</dd></div><div class="rw rv"><dt>Metragens</dt><dd>00 a 00 m² (exemplo)</dd></div><div class="rw rv"><dt>Vagas</dt><dd>0 por unidade (exemplo)</dd></div><div class="rw rv"><dt>Entrega</dt><dd>Data de exemplo</dd></div></dl>
+</div></section>
+
+<section class="s" id="duvidas" style="padding-top:20px"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Dúvidas</div><h2 class="h2">Perguntas <em>frequentes</em></h2></div>
+  <div class="faq"><details class="rv"><summary>Isto é um empreendimento real?</summary><p>Não. Esta página é um modelo de demonstração, com imagens geradas por IA e dados de exemplo.</p></details><details class="rv"><summary>Como funciona o agendamento de visita?</summary><p>Você chama no WhatsApp, escolhe um dia e horário e recebe a confirmação. Texto de exemplo.</p></details><details class="rv"><summary>Posso conhecer um apartamento decorado?</summary><p>Resposta de exemplo: aqui entra a informação sobre decorado ou estande de vendas.</p></details><details class="rv"><summary>Quais são as formas de pagamento?</summary><p>Resposta de exemplo: aqui entram as condições. Nenhum valor ou condição real é apresentado nesta prévia.</p></details><details class="rv"><summary>Quando é a entrega?</summary><p>Resposta de exemplo: aqui entra a previsão de entrega do empreendimento.</p></details></div>
+</div></section>
+
+<section class="dark final" id="agendar"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Visita</div><h2 class="h2">Conheça o <em>projeto</em></h2>
+  <p class="lead">Agende uma visita pelo WhatsApp e receba as plantas e condições do empreendimento. Texto de exemplo.</p>
+  <a class="pill-gold" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." style="padding:15px 26px;font-size:11.5px">Agendar visita <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="brand" href="#inicio">Residencial Exemplo</a>
+    <div class="contact">
+      <div><b>Telefone:</b> (00) 00000-0000 (exemplo)</div>
+      <div><b>Endereço:</b> Rua Exemplo, 000 (exemplo)</div>
+      <div><b>Horário:</b> dias e horas de exemplo</div>
+    </div>
+  </div>
+  <p class="legal">Modelo de demonstração feito por Lucas Emmanuel. Não é o site oficial de nenhuma imobiliária ou empreendimento real. As imagens são ilustrativas, geradas por IA, e todos os dados (nome, bairro, unidades, metragens, plantas, telefone, endereço e horários) são de exemplo.</p>
+</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){ els.forEach(function(e){ if(e.getBoundingClientRect().top<innerHeight) e.classList.add('in'); }); },120);
+  }
+  setTimeout(function(){ document.documentElement.classList.add('fx-done'); },2800);
+  var ban=document.querySelector('.demo-banner'), bar=document.getElementById('bar');
+  function bh(){ if(ban) document.documentElement.style.setProperty('--banner-h', ban.offsetHeight+'px'); }
+  function sc(){ bar.classList.toggle('solid', scrollY>40); }
+  bh(); sc(); addEventListener('resize',bh); addEventListener('scroll',sc,{passive:true});
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      bar.classList.toggle('solid', open || scrollY>40);
+      btn.setAttribute('aria-expanded', open?'true':'false');
+      btn.setAttribute('aria-label', open?'Fechar menu':'Abrir menu');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menu');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
