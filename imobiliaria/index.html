@@ -8,6 +8,9 @@
 <meta name="description" content="Modelo de demonstração de site para imobiliária e lançamento residencial: conceito, plantas, lazer, localização e ficha técnica. Dados de exemplo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1f1e'/%3E%3Cpath d='M8 25V12l8-6 8 6v13z' fill='none' stroke='%23d4aa62' stroke-width='2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="prefetch" href="img/ap-tipo-a.jpg" as="image">
+<link rel="prefetch" href="img/ap-tipo-b.jpg" as="image">
+<link rel="prefetch" href="img/ap-cobertura.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -174,6 +177,63 @@ footer{padding:44px 0 48px}
 .js .rv.in{opacity:1;transform:none;filter:none}
 .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
 
+
+/* andares clicáveis */
+#andares{margin-top:0}
+.and-grid{display:grid;gap:34px;margin-top:40px}
+.and-note{font-size:12px;line-height:18px;color:rgba(242,238,228,.55);margin-top:16px;max-width:460px}
+.tower{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:480/620;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#0e2a30 0,#123039 45%,#3a2c2a 80%,#0b1716 100%);border:1px solid rgba(255,255,255,.08)}
+.tower svg{display:block;width:100%;height:100%}
+.tower .fl{fill:transparent;stroke:transparent;cursor:pointer;outline:none;transition:fill .25s,stroke .25s}
+.tower .fl:hover,.tower .fl:focus-visible,.tower .fl.on{fill:rgba(244,214,150,.22);stroke:var(--gold2);stroke-width:2}
+.tower .fl.on{fill:rgba(244,214,150,.3)}
+.tower .fl:focus-visible{stroke:#fff}
+.tw-label{position:absolute;right:10px;transform:translateY(-50%);background:rgba(11,23,22,.88);border:1px solid rgba(212,170,98,.55);color:#f6f1e6;font-size:11px;line-height:14px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.tw-label.show{opacity:1}
+.tw-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e08;font-size:10.5px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:9px 15px;border-radius:999px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:hintB 1.8s ease-in-out infinite;transition:opacity .4s}
+.tw-hint.gone{opacity:0}
+@keyframes hintB{50%{transform:translate(-50%,-5px)}}
+.tw-cap{position:absolute;left:12px;top:12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;background:rgba(11,23,22,.7);color:rgba(242,238,228,.8);border-radius:999px;padding:4px 10px}
+.fl-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:26px}
+.fl-list button{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#f2eee4;font:500 14px/18px var(--sans);cursor:pointer;transition:background .25s,border-color .25s}
+.fl-list button small{display:block;font-size:9px;line-height:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,228,.5)}
+.fl-list button:hover,.fl-list button.on{background:rgba(212,170,98,.16);border-color:var(--gold)}
+.and-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:12px;line-height:16px;color:rgba(242,238,228,.65)}
+.and-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+.and-legend span.b::before{background:#8fb7b0}.and-legend span.c::before{background:#f6f1e6}
+/* painel */
+.ap-back{position:fixed;inset:0;z-index:80;background:rgba(5,10,10,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .35s var(--ease)}
+.ap{position:fixed;z-index:81;left:0;right:0;bottom:0;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--night2);color:#f2eee4;border-radius:22px 22px 0 0;border:1px solid rgba(255,255,255,.1);transform:translateY(100%);transition:transform .45s var(--ease);box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+.ap-wrap[hidden]{display:none}
+.ap-wrap.open .ap-back{opacity:1}.ap-wrap.open .ap{transform:none}
+.ap-fig{position:relative;margin:0}
+.ap-fig img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ap-body h3{font-size:34px}
+.ap-fig figcaption{position:absolute;left:12px;bottom:12px;font-size:9.5px;line-height:13px;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,23,22,.78);color:rgba(242,238,228,.9);border-radius:999px;padding:5px 10px}
+.ap-x{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(11,23,22,.7);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ap-body{padding:22px 22px 28px}
+.ap-body .eyebrow{color:var(--gold2)}
+.ap-body h3{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;margin-top:12px}
+.ap-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ap-tags span{font-size:10.5px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(212,170,98,.5);border-radius:999px;padding:6px 12px;color:var(--gold2)}
+.ap-lines{list-style:none;margin-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.ap-lines li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;line-height:21px;color:rgba(242,238,228,.8)}
+.ap-ex{font-size:11.5px;line-height:16px;color:rgba(242,238,228,.5);margin-top:10px}
+.ap-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px}
+.ap-act .pill-gold{padding:13px 20px;font-size:11px}
+.ap-nav{display:flex;gap:8px;margin-left:auto}
+.ap-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f2eee4;cursor:pointer;font-size:16px}
+.ap-nav button:disabled{opacity:.3;cursor:default}
+body.ap-lock{overflow:hidden}
+@media (min-width:720px){
+  .and-grid{grid-template-columns:1fr minmax(0,500px);gap:60px;align-items:center}
+  .fl-list{grid-template-columns:repeat(5,minmax(0,64px))}
+  .ap-fig img{aspect-ratio:4/3}.ap-body h3{font-size:40px}
+  .ap{right:auto;top:0;bottom:0;width:min(500px,46vw);max-height:none;border-radius:0 22px 22px 0;transform:translateX(-100%)}
+  .ap-back{background:rgba(5,10,10,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){.tw-hint{animation:none}.ap,.ap-back{transition:none!important}}
+
 @media (min-width:720px){
   :root{--nav-h:72px}
   .bar{padding:0 32px} .wrap{padding:0 32px}
@@ -221,6 +281,7 @@ footer{padding:44px 0 48px}
     <a class="brand" href="#inicio" aria-label="Residencial Exemplo">Exemplo<span>Bairro de exemplo</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#conceito">Conceito</a>
+      <a href="#andares">Andares</a>
       <a href="#plantas">Plantas</a>
       <a href="#lazer">Lazer</a>
       <a href="#localizacao">Localização</a>
@@ -268,7 +329,49 @@ footer{padding:44px 0 48px}
   </div>
 </div></section>
 
-<section class="s" id="plantas" style="padding-top:20px"><div class="wrap">
+<section class="dark" id="andares" aria-labelledby="and-t"><div class="wrap">
+  <div class="and-grid">
+    <div class="rv">
+      <div class="eyebrow">Andares · demonstração</div>
+      <h2 class="h2" id="and-t">Clique num andar e veja o <em>apê por dentro</em></h2>
+      <p class="lead" style="margin-top:18px">Escolha um pavimento na torre ou na lista e veja como ficaria o apartamento daquele andar. Texto de exemplo.</p>
+      <ul class="fl-list" aria-label="Andares (exemplo)"><li><button type="button" data-n="15" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 15 (exemplo)">15<small>Cob.</small></button></li><li><button type="button" data-n="14" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 14 (exemplo)">14<small>Cob.</small></button></li><li><button type="button" data-n="13" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 13 (exemplo)">13<small>Tipo B</small></button></li><li><button type="button" data-n="12" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 12 (exemplo)">12<small>Tipo B</small></button></li><li><button type="button" data-n="11" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 11 (exemplo)">11<small>Tipo B</small></button></li><li><button type="button" data-n="10" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 10 (exemplo)">10<small>Tipo B</small></button></li><li><button type="button" data-n="9" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 9 (exemplo)">9<small>Tipo B</small></button></li><li><button type="button" data-n="8" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 8 (exemplo)">8<small>Tipo B</small></button></li><li><button type="button" data-n="7" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 7 (exemplo)">7<small>Tipo B</small></button></li><li><button type="button" data-n="6" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 6 (exemplo)">6<small>Tipo A</small></button></li><li><button type="button" data-n="5" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 5 (exemplo)">5<small>Tipo A</small></button></li><li><button type="button" data-n="4" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 4 (exemplo)">4<small>Tipo A</small></button></li><li><button type="button" data-n="3" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 3 (exemplo)">3<small>Tipo A</small></button></li><li><button type="button" data-n="2" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 2 (exemplo)">2<small>Tipo A</small></button></li><li><button type="button" data-n="1" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 1 (exemplo)">1<small>Tipo A</small></button></li></ul>
+      <div class="and-legend" aria-hidden="true"><span>Tipo A · andares 1 a 6</span><span class="b">Tipo B · 7 a 13</span><span class="c">Cobertura · 14 e 15</span></div>
+      <p class="and-note">Demonstração interativa: fotos internas geradas por IA e dados de exemplo (andares, tipologias e metragens não são de um empreendimento real).</p>
+    </div>
+    <div class="tower rv d1" id="tower">
+      <svg viewBox="380 50 520 672" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Torre de exemplo com andares clicáveis">
+        <image href="img/torre.jpg" x="0" y="0" width="1280" height="720" aria-hidden="true"/>
+        <rect class="fl" data-n="15" x="482" y="78.0" width="316" height="79.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 15 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="14" x="482" y="157.1" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 14 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="13" x="482" y="193.2" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 13 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="12" x="482" y="229.3" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 12 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="11" x="482" y="265.4" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 11 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="10" x="482" y="301.5" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 10 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="9" x="482" y="337.6" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 9 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="8" x="482" y="373.7" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 8 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="7" x="482" y="409.8" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 7 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="6" x="482" y="445.9" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 6 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="5" x="482" y="482.0" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 5 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="4" x="482" y="518.1" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 4 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="3" x="482" y="554.2" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 3 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="2" x="482" y="590.3" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 2 (exemplo): ver o apartamento por dentro"/><rect class="fl" data-n="1" x="482" y="626.4" width="316" height="36.1" rx="3" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Andar 1 (exemplo): ver o apartamento por dentro"/>
+      </svg>
+      <span class="tw-cap">Imagem ilustrativa · IA</span>
+      <div class="tw-label" id="twLabel" aria-hidden="true"></div>
+      <div class="tw-hint" id="twHint" aria-hidden="true">Clique num andar</div>
+    </div>
+  </div>
+</div></section>
+
+<div class="ap-wrap" id="apWrap" hidden>
+  <div class="ap-back" id="apBack"></div>
+  <div class="ap" id="apPanel" role="dialog" aria-modal="true" aria-labelledby="apT" tabindex="-1">
+    <button class="ap-x" type="button" id="apX" aria-label="Fechar">×</button>
+    <figure class="ap-fig"><img id="apImg" src="img/ap-tipo-b.jpg" alt="" width="1024" height="768"><figcaption id="apCap">Ilustrativa gerada por IA · exemplo</figcaption></figure>
+    <div class="ap-body">
+      <div class="eyebrow" id="apEy">Tipo B (exemplo)</div>
+      <h3 id="apT">Andar 0 (exemplo)</h3>
+      <div class="ap-tags"><span id="apTipo">Tipo B (exemplo)</span><span>00 m² (exemplo)</span><span>0 suítes (exemplo)</span></div>
+      <ul class="ap-lines" id="apLines"></ul>
+      <p class="ap-ex">Texto de exemplo. Imagem ilustrativa gerada por IA; não representa um imóvel real.</p>
+      <div class="ap-act">
+        <a class="pill-gold" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Falar no WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Agendar visita <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="ap-nav"><button type="button" id="apDown" aria-label="Andar abaixo">↓</button><button type="button" id="apUp" aria-label="Andar acima">↑</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="s" id="plantas"><div class="wrap">
   <div class="rv"><div class="eyebrow">Plantas</div><h2 class="h2">Tipologias <em>de exemplo</em></h2>
   <p class="lead" style="margin-top:14px">Plantas e metragens ilustrativas, sem valor real. Peça as plantas do seu empreendimento pelo WhatsApp.</p></div>
   <div class="plans"><article class="plan rv d1"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Tipo A (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="plan rv d2"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Tipo B (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="plan rv d3"><div class="plan-img"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="6" y="6" width="148" height="98" rx="3"/><path d="M6 52h60M66 6v46M66 52v52M66 78h54M120 52v26M120 78h34"/><path d="M96 6v22h58"/></svg><span class="tagx">Exemplo</span></div><h3>Cobertura (exemplo)</h3><p>00 m² (exemplo) · 0 quartos (exemplo)</p><a class="tl" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja.">Pedir planta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
@@ -349,6 +452,104 @@ footer{padding:44px 0 48px}
       });
     });
   }
+})();
+
+(function(){
+  var TOP=15, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T={
+    A:{nome:'Tipo A',img:'img/ap-tipo-a.jpg',alt:'Sala de estar ilustrativa gerada por IA: sofá claro, mesa de pedra e janela do piso ao teto com a cidade ao entardecer (exemplo)',lines:['Sala integrada com janela do piso ao teto voltada para o pôr do sol.','Acabamento em madeira clara e iluminação quente.','Planta compacta e funcional para o dia a dia.']},
+    B:{nome:'Tipo B',img:'img/ap-tipo-b.jpg',alt:'Living e cozinha integrados ilustrativos gerados por IA, com ilha, mesa de jantar e vista noturna da cidade (exemplo)',lines:['Living, jantar e cozinha integrados com ilha central.','Vista mais aberta da cidade a partir dos andares do meio.','Espaço para receber, com iluminação indireta no forro.']},
+    C:{nome:'Cobertura',img:'img/ap-cobertura.jpg',alt:'Terraço de cobertura ilustrativo gerado por IA, com piscina, deck, sofás e vista da cidade ao entardecer (exemplo)',lines:['Terraço com piscina e deck de madeira no topo da torre.','Living com pé-direito alto aberto para o terraço.','Vista panorâmica da cidade, de dia e à noite.']}
+  };
+  function tipo(n){return n>=TOP-1?'C':(n>=7?'B':'A');}
+  var tower=document.getElementById('tower'); if(!tower) return;
+  var rects=[].slice.call(tower.querySelectorAll('.fl')), chips=[].slice.call(document.querySelectorAll('.fl-list button'));
+  var label=document.getElementById('twLabel'), hint=document.getElementById('twHint');
+  var wrap=document.getElementById('apWrap'), panel=document.getElementById('apPanel'), back=document.getElementById('apBack');
+  var cur=0, opener=null, svg=tower.querySelector('svg');
+  function rectOf(n){return rects.filter(function(r){return +r.dataset.n===n})[0];}
+  function chipOf(n){return chips.filter(function(c){return +c.dataset.n===n})[0];}
+  function killHint(){ if(hint) hint.classList.add('gone'); }
+  function showLabel(n){
+    var r=rectOf(n); if(!r) return;
+    var vb=svg.viewBox.baseVal, box=svg.getBoundingClientRect();
+    var sc=Math.min(box.width/vb.width, box.height/vb.height), oy=(box.height-vb.height*sc)/2;
+    var y=+r.getAttribute('y')+(+r.getAttribute('height'))/2;
+    label.style.top=(oy+(y-vb.y)*sc)+'px';
+    label.textContent='Andar '+n+' · '+T[tipo(n)].nome+' (exemplo)';
+    label.classList.add('show');
+  }
+  function hideLabel(){ if(!wrap.classList.contains('open')) label.classList.remove('show'); }
+  function mark(n){
+    rects.forEach(function(r){var on=+r.dataset.n===n&&wrap.classList.contains('open');r.classList.toggle('on',on);r.setAttribute('aria-expanded',on?'true':'false');});
+    chips.forEach(function(c){var on=+c.dataset.n===n&&wrap.classList.contains('open');c.classList.toggle('on',on);c.setAttribute('aria-expanded',on?'true':'false');});
+  }
+  function fill(n){
+    cur=n; var t=T[tipo(n)];
+    document.getElementById('apT').textContent='Andar '+n+' (exemplo)';
+    document.getElementById('apEy').textContent=t.nome+' (exemplo)';
+    document.getElementById('apTipo').textContent=t.nome+' (exemplo)';
+    var im=document.getElementById('apImg'); if(im.getAttribute('src')!==t.img) im.src=t.img; im.alt=t.alt;
+    document.getElementById('apCap').textContent='Ilustrativa gerada por IA · '+t.nome+' (exemplo)';
+    document.getElementById('apLines').innerHTML=t.lines.map(function(l){return '<li>'+l+' <em style="color:rgba(242,238,228,.5)">(texto de exemplo)</em></li>';}).join('');
+    document.getElementById('apUp').disabled=n>=TOP; document.getElementById('apDown').disabled=n<=1;
+    mark(n); showLabel(n);
+  }
+  function open(n,from){
+    killHint(); opener=from||rectOf(n);
+    wrap.hidden=false; document.body.classList.add('ap-lock');
+    fill(n);
+    if(reduce){wrap.classList.add('open');}else{requestAnimationFrame(function(){requestAnimationFrame(function(){wrap.classList.add('open');});});}
+    mark(n);
+    setTimeout(function(){mark(n);},reduce?0:80);
+  }
+  function close(){
+    wrap.classList.remove('open'); document.body.classList.remove('ap-lock'); label.classList.remove('show');
+    var done=function(){ wrap.hidden=true; mark(-1); };
+    if(reduce) done(); else setTimeout(done,420);
+    rects.forEach(function(r){r.setAttribute('aria-expanded','false');r.classList.remove('on')});
+    chips.forEach(function(c){c.setAttribute('aria-expanded','false');c.classList.remove('on')});
+    if(opener&&opener.focus) opener.focus();
+  }
+  function step(d){ var n=Math.max(1,Math.min(TOP,cur+d)); if(n!==cur) fill(n); }
+  rects.forEach(function(r){
+    var n=+r.dataset.n;
+    r.addEventListener('mouseenter',function(){showLabel(n);killHint();});
+    r.addEventListener('mouseleave',hideLabel);
+    r.addEventListener('focus',function(){showLabel(n);});
+    r.addEventListener('blur',hideLabel);
+    r.addEventListener('click',function(){open(n,r);});
+    r.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n,r);}
+      else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();var t=rectOf(n+(e.key==='ArrowUp'?1:-1)); if(t) t.focus();}
+    });
+  });
+  chips.forEach(function(c){
+    var n=+c.dataset.n;
+    c.addEventListener('click',function(){open(n,c);});
+    c.addEventListener('mouseenter',function(){showLabel(n);});
+    c.addEventListener('mouseleave',hideLabel);
+    c.addEventListener('keydown',function(e){
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();var t=chipOf(n+(e.key==='ArrowUp'?1:-1)); if(t) t.focus();}
+    });
+  });
+  document.getElementById('apX').addEventListener('click',close);
+  back.addEventListener('click',close);
+  document.getElementById('apUp').addEventListener('click',function(){step(1);});
+  document.getElementById('apDown').addEventListener('click',function(){step(-1);});
+  document.addEventListener('keydown',function(e){
+    if(wrap.hidden) return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();step(e.key==='ArrowUp'?1:-1);return;}
+    if(e.key==='Tab'){
+      var f=[].slice.call(panel.querySelectorAll('a[href],button:not([disabled])'));
+      if(!f.length) return; var a=f[0], z=f[f.length-1];
+      if(e.shiftKey&&(document.activeElement===a||document.activeElement===panel)){e.preventDefault();z.focus();}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+    }
+  });
+  addEventListener('resize',function(){ if(!wrap.hidden) showLabel(cur); });
+  window.__openAndar=function(n){open(n);};
 })();
 </script>
 </body>
