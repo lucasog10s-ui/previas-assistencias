@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estética Auto Exemplo · Prévia de demonstração</title>
+<meta name="description" content="Modelo de demonstração de site para estética automotiva e detalhamento de carros: higienização, coating cerâmico, polimento, vitrificação de faróis e PPF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23000'/%3E%3Cpath d='M16 6l2.2 7.8L26 16l-7.8 2.2L16 26l-2.2-7.8L6 16l7.8-2.2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --card:#0d0d0d;
+  --card2:#141414;
+  --line:rgba(255,255,255,.12);
+  --ink:#fff;
+  --ink2:rgba(255,255,255,.72);
+  --ink3:rgba(255,255,255,.5);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:24px;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{overflow-wrap:anywhere;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* banner */
+.demo-banner{
+  position:sticky;top:0;z-index:50;background:#111;border-bottom:1px solid var(--line);
+  padding:8px 16px;text-align:center;font-size:13px;line-height:18px;color:#fff
+}
+.demo-banner a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* pill button */
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;color:#000;border-radius:999px;
+  padding:12px 22px;font-size:15px;line-height:20px;font-weight:600;
+  transition:transform .3s var(--ease),opacity .3s var(--ease);
+}
+.pill:hover{opacity:.88}
+.pill:active{transform:scale(.97)}
+.pill svg{width:18px;height:18px;flex:none}
+
+/* proof */
+.proof{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:12px;line-height:16px;color:var(--ink3);flex-wrap:wrap;text-align:center}
+.avatars{display:flex}
+.avatars span{width:22px;height:22px;border-radius:50%;border:1.5px solid #000;margin-left:-7px;background:linear-gradient(135deg,#6b6b6b,#2a2a2a);display:grid;place-items:center}
+.avatars span:first-child{margin-left:0}
+.avatars svg{width:13px;height:13px;fill:rgba(255,255,255,.75)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;text-align:center;padding:0 0 34px;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:-1}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.9}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 35%,#000 92%)}
+.hero-top{padding-top:68px;min-height:250px}
+.brand{font-size:44px;line-height:1;font-style:italic;font-weight:600;letter-spacing:.01em}
+.brand small{display:block;margin-top:6px;font-family:"Space Grotesk",sans-serif;font-style:normal;font-weight:500;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink2)}
+.hero h1{font-size:22px;line-height:30px;font-weight:600;margin-top:46px;display:inline-block;padding-bottom:4px;border-bottom:1.5px solid rgba(255,255,255,.85);max-width:100%}
+.hero .sub{font-size:14px;line-height:21px;color:var(--ink2);max-width:430px;margin:14px auto 22px}
+
+/* sections */
+section{padding:44px 0 0}
+.h2{font-size:20px;line-height:28px;font-weight:600;text-align:center;margin-bottom:22px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why{background:linear-gradient(180deg,#111,#0a0a0a);border:1px solid var(--line);border-radius:10px;padding:18px 14px}
+.why svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.why h3{font-size:13px;line-height:18px;font-weight:600;margin-bottom:6px}
+.why p{font-size:12px;line-height:17px;color:var(--ink3)}
+
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:4/3;width:100%;object-fit:cover;filter:saturate(.9) contrast(1.03)}
+.svc div{padding:12px 11px 15px;text-align:center}
+.svc h3{font-size:13px;line-height:18px;font-weight:600;margin-bottom:6px}
+.svc p{font-size:11.5px;line-height:16px;color:var(--ink3)}
+.cta{text-align:center;padding-top:30px}
+
+.reviews-head{display:grid;gap:10px;margin-bottom:20px}
+.reviews-head .brand{font-size:38px}
+.reviews-head p{font-size:15px;line-height:21px;font-weight:600;max-width:240px}
+.reviews{display:grid;grid-template-columns:1fr;gap:12px}
+.rev{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rev .ph{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#777,#2b2b2b);display:grid;place-items:center;flex:none}
+.rev .ph svg{width:18px;height:18px;fill:rgba(255,255,255,.8)}
+.rev b{display:block;font-size:13px;line-height:17px;font-weight:600}
+.stars{color:#fff;font-size:12px;letter-spacing:2px;line-height:14px}
+.tag{display:inline-block;font-size:10px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink3);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.rev p{font-size:13px;line-height:19px;color:var(--ink2)}
+
+.gallery-wrap{margin-top:0}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:0 0 78%;scroll-snap-align:center;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.note{font-size:11px;line-height:16px;color:var(--ink3);text-align:center;margin-top:10px}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 36px}
+.foot{display:grid;gap:22px;align-items:center}
+.foot .brand{font-size:34px}
+.contact{display:grid;gap:10px;margin-top:14px;font-size:13px;line-height:18px;color:var(--ink2)}
+.contact div{display:flex;align-items:center;gap:8px}
+.contact svg{width:16px;height:16px;flex:none;fill:#fff}
+.socials{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.socials .ico{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center}
+.socials .ico svg{width:17px;height:17px;fill:#fff}
+.socials .off{opacity:.35;cursor:not-allowed}
+.socials-row{display:flex;gap:8px}
+.map{position:relative;border-radius:8px;overflow:hidden;min-height:150px;border:1px solid var(--line);
+  background:
+    linear-gradient(90deg,transparent 48%,rgba(255,255,255,.1) 48%,rgba(255,255,255,.1) 52%,transparent 52%),
+    linear-gradient(0deg,transparent 60%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.08) 64%,transparent 64%),
+    repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.04) 38px 40px),
+    repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.04) 38px 40px),#101010;
+  display:grid;place-items:center;text-align:center;padding:16px}
+.map svg{width:26px;height:26px;fill:#fff;margin:0 auto 6px}
+.map span{display:block;font-size:12px;line-height:17px;color:var(--ink2)}
+.legal{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:18px;color:var(--ink3);text-align:center}
+
+/* desktop */
+@media (min-width:720px){
+  .wrap{padding:0 32px}
+  .hero-top{padding-top:96px;min-height:380px}
+  .brand{font-size:68px}
+  .brand small{font-size:12px}
+  .hero h1{font-size:34px;line-height:44px;margin-top:70px}
+  .hero .sub{font-size:17px;line-height:26px;max-width:560px}
+  .pill{font-size:16px;padding:14px 28px}
+  .hero{padding-bottom:56px}
+  .hero-img::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.35) 40%,#000 94%)}
+  section{padding-top:72px}
+  .h2{font-size:28px;line-height:36px;margin-bottom:30px}
+  .grid4{grid-template-columns:repeat(4,1fr);gap:16px}
+  .why{padding:24px 20px}.why h3{font-size:15px;line-height:20px}.why p{font-size:13px;line-height:19px}
+  .services{grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc h3{font-size:16px;line-height:22px}.svc p{font-size:13px;line-height:19px}
+  .svc div{padding:16px 16px 20px}
+  .reviews-head{text-align:left;grid-template-columns:auto 1fr;align-items:center;gap:30px}
+  .reviews-head .brand{font-size:54px}
+  .reviews{grid-template-columns:1fr 1fr;gap:16px}
+  .rev{padding:20px}.rev p{font-size:15px;line-height:22px}
+  .gallery{padding:0 32px 6px;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .gallery figure{flex:none}
+  .foot{grid-template-columns:1fr 1fr;gap:40px}
+  .foot .brand{font-size:44px}
+  .socials{flex-direction:column}
+}
+@media (max-width:359px){.brand{font-size:38px}.hero h1{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  Prévia de demonstração feita por Lucas Emmanuel ·
+  <a href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">fale comigo no WhatsApp</a>
+</div>
+
+<main>
+<header class="hero">
+  <div class="hero-img"><img src="img/hero.jpg" alt="Carro escuro visto de costas em estúdio de detalhamento (imagem ilustrativa gerada por IA)" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand serif">Estética Auto Exemplo<small>Detalhamento automotivo</small></div>
+    </div>
+    <h1>Seu carro no padrão Estética Auto Exemplo</h1>
+    <p class="sub">Detalhamento estético premium para quem exige brilho, proteção e acabamento impecável.</p>
+    <a class="pill" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">
+      Pedir Orçamento No WhatsApp
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3 .92.94-2.93-.2-.31a8.1 8.1 0 1 1 6.69 3.63Zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06a6.6 6.6 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+    </a>
+    <div class="proof">
+      <span class="avatars" aria-hidden="true"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span></span>
+      <span>+ de 000 clientes atendidos <span class="tag">número de exemplo</span></span>
+    </div>
+  </div>
+</header>
+
+<section id="porque">
+  <div class="wrap">
+    <h2 class="h2">Por que escolher a Estética Auto Exemplo?</h2>
+    <div class="grid4">
+      <div class="why">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/><path d="M19 3v3M17.5 4.5h3"/></svg>
+        <h3>Especialistas em estética automotiva</h3><p>Equipe com olhar para os mínimos detalhes do seu carro.</p>
+      </div>
+      <div class="why">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l1.5 3.5L13 9 9.5 10.5 8 14 6.5 10.5 3 9l3.5-1.5z"/><path d="M16 11l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/><path d="M18 3v2M17 4h2"/></svg>
+        <h3>Produtos e processos premium</h3><p>Materiais e técnicas de alto nível para o acabamento.</p>
+      </div>
+      <div class="why">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        <h3>Atendimento consultivo</h3><p>Indicamos o melhor pacote de serviço para o seu carro.</p>
+      </div>
+      <div class="why">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Resultado que dura</h3><p>Proteção, brilho e valorização do veículo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2 class="h2">Quais são nossos serviços?</h2>
+    <div class="services">
+      <article class="svc"><img src="img/higienizacao.jpg" alt="Mão com luva limpando o banco de couro de um carro (ilustrativa)" loading="lazy"><div><h3>Higienização Detalhada</h3><p>Limpeza profunda interna e externa, remoção de odores e contaminações. Seu carro renovado por completo.</p></div></article>
+      <article class="svc"><img src="img/coating.jpg" alt="Aplicação de coating cerâmico em capô preto com gotas de água (ilustrativa)" loading="lazy"><div><h3>Coating Cerâmico</h3><p>Camada protetora contra riscos leves, UV e agentes químicos. Brilho espelhado e manutenção facilitada.</p></div></article>
+      <article class="svc"><img src="img/polimento.jpg" alt="Técnico polindo o paralama de um carro escuro com politriz (ilustrativa)" loading="lazy"><div><h3>Polimento Técnico</h3><p>Correção controlada do verniz, elimina marcas e hologramas e resgata o brilho original.</p></div></article>
+      <article class="svc"><img src="img/farois.jpg" alt="Farol de carro sendo restaurado, metade opaco e metade transparente (ilustrativa)" loading="lazy"><div><h3>Vitrificação de Faróis</h3><p>Transparência de volta e proteção contra amarelamento e desgaste do tempo.</p></div></article>
+      <article class="svc"><img src="img/ppf.jpg" alt="Aplicação de película transparente PPF no para-choque de um carro (ilustrativa)" loading="lazy"><div><h3>PPF</h3><p>Película invisível que absorve impactos e evita batidas de pedra, preservando a pintura.</p></div></article>
+      <article class="svc"><img src="img/correcoes.jpg" alt="Profissional inspecionando a pintura de um carro com lanterna de LED (ilustrativa)" loading="lazy"><div><h3>Correções Estéticas</h3><p>Martelinho, micro pintura, lanternagem fina e proteção de vidros.</p></div></article>
+    </div>
+    <div class="cta">
+      <a class="pill" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener">
+        Pedir Orçamento No WhatsApp
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3 .92.94-2.93-.2-.31a8.1 8.1 0 1 1 6.69 3.63Zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06a6.6 6.6 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.68c-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+      </a>
+      <div class="proof"><span>+ de 000 clientes atendidos <span class="tag">número de exemplo</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div class="brand serif">Estética Auto Exemplo</div>
+      <p>O que nossos clientes dizem sobre nosso trabalho</p>
+    </div>
+    <div class="reviews">
+      <article class="rev">
+        <div class="rev-top"><span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><div><b>Nome do cliente <span class="tag">exemplo</span></b><span class="stars" aria-label="5 estrelas">★★★★★</span></div></div>
+        <p>“Depoimento de exemplo: aqui entra o comentário real de um cliente da loja, vindo do Google ou do WhatsApp.”</p>
+      </article>
+      <article class="rev">
+        <div class="rev-top"><span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><div><b>Nome do cliente <span class="tag">exemplo</span></b><span class="stars" aria-label="5 estrelas">★★★★★</span></div></div>
+        <p>“Depoimento de exemplo: no site final, usamos só avaliações reais, com autorização do cliente.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="gallery-wrap">
+  <div class="wrap"><h2 class="h2">Veja alguns dos carros que passaram por aqui</h2></div>
+  <div class="gallery" tabindex="0" aria-label="Galeria de carros (deslize para o lado)">
+    <figure><img src="img/galeria1.jpg" alt="Esportivo verde em estúdio escuro com faixas de luz (ilustrativa)" loading="lazy"></figure>
+    <figure><img src="img/galeria2.jpg" alt="Esportivo prata em estúdio escuro com faixas de luz (ilustrativa)" loading="lazy"></figure>
+    <figure><img src="img/galeria3.jpg" alt="Cupê preto brilhante em estúdio escuro (ilustrativa)" loading="lazy"></figure>
+  </div>
+  <p class="note wrap">Imagens ilustrativas geradas por IA. No site final entram fotos reais dos carros atendidos.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand serif">Estética Auto Exemplo</div>
+        <div class="contact">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2Z"/></svg><span>(31) 90000-0000 <span class="tag">telefone de exemplo</span></span></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>Rua Exemplo, 000 · Bairro · Belo Horizonte/MG <span class="tag">endereço de exemplo</span></span></div>
+        </div>
+        <div class="socials">
+          <div class="socials-row">
+            <span class="ico off" title="Instagram da loja (exemplo, sem link)" aria-label="Instagram da loja (exemplo, sem link)"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5.1-3.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1Z"/></svg></span>
+            <a class="ico" href="https://wa.me/5531995246186?text=Oi%20Lucas%21%20Vi%20a%20pr%C3%A9via%20do%20site%20que%20voc%C3%AA%20fez%20pra%20minha%20loja." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.43 15.1L2 22l5.05-1.55A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3 .92.94-2.93-.2-.31a8.1 8.1 0 1 1 6.69 3.63Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="map" role="img" aria-label="Espaço do mapa (exemplo)">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>Mapa do Google no site final</span></div>
+      </div>
+    </div>
+    <p class="legal">Estética Auto Exemplo · modelo de demonstração · Imagens ilustrativas geradas por IA · Telefone, endereço, depoimentos e número de clientes são exemplos<br>Prévia feita por Lucas Emmanuel · não é o site oficial de uma loja real</p>
+  </div>
+</footer>
+</body>
+</html>
