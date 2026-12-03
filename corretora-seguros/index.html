@@ -503,10 +503,10 @@ footer .nm{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font
   }else{
     var io=new IntersectionObserver(function(es){
       es.forEach(function(en){
-        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+        if(en.isIntersecting){(en.target._r||[en.target]).forEach(function(x){x.classList.add('in')});io.unobserve(en.target)}
       });
     },{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
-    els.forEach(function(e){io.observe(e)});
+    els.forEach(function(e){var t=e.classList.contains('rv-mask')?e.parentElement:e;(t._r=t._r||[]).push(e);io.observe(t)});
     setTimeout(function(){
       els.forEach(function(e){ if(e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); });
     },120);
