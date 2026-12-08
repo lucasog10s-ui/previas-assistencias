@@ -34,16 +34,29 @@ function nextTarget(){
   for(var i=0;i<A.length;i++)if(d.indexOf(A[i].id)<0)return A[i];
   return null;
 }
+/* efeitos de entrada: reveal dos pôsteres das trilhas (observa o trilho, que é o pai)
+   e rv-mask das ilustrações (observa o pai, porque um elemento totalmente recortado não dispara o IntersectionObserver) */
+function fxReveals(){
+  var items=[].slice.call(document.querySelectorAll('.rv,.rv-mask'));
+  if(!items.length)return;
+  var show=function(e){e.classList.add('in')};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(show);return}
+  var parents=new Map();
+  items.forEach(function(e){var p=e.parentElement;if(!parents.has(p))parents.set(p,[]);parents.get(p).push(e)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){(parents.get(en.target)||[]).forEach(show);io.unobserve(en.target)}})},{threshold:0,rootMargin:'0px 0px -4% 0px'});
+  parents.forEach(function(v,p){io.observe(p)});
+  setTimeout(function(){parents.forEach(function(v,p){var r=p.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)v.forEach(show)})},150);
+}
 /* ---------- home ---------- */
 function home(){
-  $('#curso-nome').textContent=C.nome;
   var ds=$('#desc');ds.textContent=C.descricao;
   var mb=$('#more');
   mb.addEventListener('click',function(){var c=ds.classList.toggle('clamp');mb.textContent=c?'ler mais':'ler menos';mb.setAttribute('aria-expanded',String(!c))});
   var rail=$('#rail');
   rail.innerHTML=T.map(function(t){
     var i=M.map(function(m){return m.nome}).indexOf(t.modulo),n=A.filter(function(a){return a.modulo===t.modulo}).length;
-    return '<a class="poster '+esc(t.cor)+'" href="#mod-'+i+'" data-i="'+i+'" aria-label="Trilha '+esc(t.titulo)+', '+n+' conteúdos"><i class="a"></i><i class="b"></i><b>'+esc(t.titulo)+'</b><small>'+n+' conteúdos</small></a>';
+    return '<a class="poster rv d'+Math.min(i,5)+' '+esc(t.cor)+'" href="#mod-'+i+'" data-i="'+i+'" aria-label="Trilha '+esc(t.titulo)+', '+n+' conteúdos"><i class="a"></i><i class="b"></i><b>'+esc(t.titulo)+'</b><small>'+n+' conteúdos</small></a>';
   }).join('');
   rail.addEventListener('click',function(e){var p=e.target.closest('.poster');if(!p)return;e.preventDefault();openMod(+p.getAttribute('data-i'),true)});
   /* abas */
@@ -114,7 +127,7 @@ function video(){
   document.title=a.titulo+' · Estúdio de Design (nome de exemplo)';
   var tops=(a.topicos||[]).map(function(t){return'<li>'+esc(t)+'</li>'}).join('');
   box.innerHTML='<div class="tags"><span class="tag">'+esc(a.modulo)+'</span>'+(a.exemplo?'<span class="tag ex">Vídeo de exemplo</span>':'')+'</div><h1>'+esc(a.titulo)+'</h1><p class="meta">Videoaula · '+esc(a.duracao)+'</p>'
-   +'<div class="player" id="player"><button class="facade" type="button" aria-label="Reproduzir vídeo: '+esc(a.titulo)+'"><img src="'+esc(thumb(a))+'" alt="" width="640" height="360"><span class="big">'+I.play.replace('width="16" height="16"','width="32" height="32"')+'</span></button></div>'
+   +'<div class="player mask-open" id="player"><button class="facade" type="button" aria-label="Reproduzir vídeo: '+esc(a.titulo)+'"><img src="'+esc(thumb(a))+'" alt="" width="640" height="360"><span class="big">'+I.play.replace('width="16" height="16"','width="32" height="32"')+'</span></button></div>'
    +(a.exemplo?'<p class="note">Vídeo de exemplo: este player mostra um vídeo qualquer do YouTube só para testar. Troque o código em aulas.js pelo vídeo real da aula.</p>':'')
    +'<div class="prose"><p>'+esc(a.resumo)+'</p>'+(tops?'<h2>Nesta aula</h2><ul>'+tops+'</ul>':'')+'</div><div class="actions" id="acoes"></div><nav class="pn" id="navaula" aria-label="Navegação entre aulas"></nav>';
   var f=$('.facade'),pl=$('#player');
@@ -130,4 +143,5 @@ function video(){
 if(page==='home')home();
 else if(page==='video')video();
 else if(page==='escrita'){var a=byId(document.body.getAttribute('data-aula'));if(a)aula(a)}
+fxReveals();
 })();
