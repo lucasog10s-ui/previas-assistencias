@@ -21,7 +21,7 @@ var I={
 };
 function row(a){
   var ok=isDone(a.id),v=a.tipo==='video';
-  return '<a class="row'+(ok?' ok':'')+'" href="'+esc(url(a))+'"><span class="th"><img src="'+esc(thumb(a))+'" alt="" width="640" height="360" loading="lazy"><span class="dur">'+esc(a.duracao.replace(' de leitura',''))+'</span></span><span class="rt"><span class="kind">'+(v?I.play+'Videoaula':I.doc+'Aula escrita')+'</span><span class="rtitle">'+esc(a.titulo)+'</span><span class="rmeta">'+(a.exemplo?'Exemplo · ':'')+(ok?'Concluída':'Não concluída')+'</span></span><span class="chk">'+I.chk+'</span></a>';
+  return '<a class="row'+(ok?' ok':'')+'" href="'+esc(url(a))+'"><span class="th"><img src="'+esc(thumb(a))+'" alt="" width="640" height="360" loading="lazy">'+(a.duracao?'<span class="dur">'+esc(a.duracao.replace(' de leitura',''))+'</span>':'')+'</span><span class="rt"><span class="kind">'+(v?I.play+'Videoaula':I.doc+'Aula escrita')+'</span><span class="rtitle">'+esc(a.titulo)+'</span><span class="rmeta">'+(a.exemplo?'Exemplo · ':'')+(ok?'Concluída':'Não concluída')+'</span></span><span class="chk">'+I.chk+'</span></a>';
 }
 function pct(){return A.length?Math.round(done().filter(byId).length/A.length*100):0}
 function paintProgress(){
@@ -56,7 +56,7 @@ function home(){
   var rail=$('#rail');
   rail.innerHTML=T.map(function(t){
     var i=M.map(function(m){return m.nome}).indexOf(t.modulo),n=A.filter(function(a){return a.modulo===t.modulo}).length;
-    return '<a class="poster rv d'+Math.min(i,5)+' '+esc(t.cor)+'" href="#mod-'+i+'" data-i="'+i+'" aria-label="Trilha '+esc(t.titulo)+', '+n+' conteúdos"><i class="a"></i><i class="b"></i><b>'+esc(t.titulo)+'</b><small>'+n+' conteúdos</small></a>';
+    return '<a class="poster rv d'+Math.min(i,5)+'" href="#mod-'+i+'" data-i="'+i+'" aria-label="Trilha '+esc(t.titulo)+', '+n+' conteúdos"><img src="'+esc(t.img)+'" alt="'+esc(t.titulo)+'" width="600" height="750" loading="lazy"><span class="pc">'+n+' conteúdos</span></a>';
   }).join('');
   rail.addEventListener('click',function(e){var p=e.target.closest('.poster');if(!p)return;e.preventDefault();openMod(+p.getAttribute('data-i'),true)});
   /* abas */
@@ -82,7 +82,7 @@ function home(){
       var all=A.filter(function(a){return a.modulo===m.nome}),l=all.filter(match);
       if(!l.length)return;shown+=l.length;
       var n=all.filter(function(a){return isDone(a.id)}).length,op=filtering||openSet[i];
-      html+='<section class="acc" id="mod-'+i+'"><h3><button type="button" aria-expanded="'+op+'" aria-controls="pn-'+i+'" data-i="'+i+'"><span class="mt"><b>'+esc(m.nome)+'</b><small>'+n+'/'+all.length+' aulas concluídas</small></span><svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="rows" id="pn-'+i+'"'+(op?'':' hidden')+'>'+l.map(row).join('')+'</div></section>';
+      html+='<section class="acc" id="mod-'+i+'"><h3><button type="button" aria-expanded="'+op+'" aria-controls="pn-'+i+'" data-i="'+i+'"><span class="mt"><b>'+esc(m.nome)+'</b><small>'+n+'/'+all.length+' aulas concluídas</small></span><svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="rows" id="pn-'+i+'"'+(op?'':' hidden')+'>'+(m.desc?'<p class="mdesc">'+esc(m.desc)+'</p>':'')+l.map(row).join('')+'</div></section>';
     });
     list.innerHTML=html||'<div class="empty">Nenhum conteúdo encontrado. Tente outro filtro ou outra palavra.</div>';
     cnt.textContent=shown+(shown===1?' conteúdo':' conteúdos');
@@ -129,7 +129,7 @@ function video(){
   box.innerHTML='<div class="tags"><span class="tag">'+esc(a.modulo)+'</span>'+(a.exemplo?'<span class="tag ex">Vídeo de exemplo</span>':'')+'</div><h1>'+esc(a.titulo)+'</h1><p class="meta">Videoaula · '+esc(a.duracao)+'</p>'
    +'<div class="player mask-open" id="player"><button class="facade" type="button" aria-label="Reproduzir vídeo: '+esc(a.titulo)+'"><img src="'+esc(thumb(a))+'" alt="" width="640" height="360"><span class="big">'+I.play.replace('width="16" height="16"','width="32" height="32"')+'</span></button></div>'
    +(a.exemplo?'<p class="note">Vídeo de exemplo: este player mostra um vídeo qualquer do YouTube só para testar. Troque o código em aulas.js pelo vídeo real da aula.</p>':'')
-   +'<div class="prose"><p>'+esc(a.resumo)+'</p>'+(tops?'<h2>Nesta aula</h2><ul>'+tops+'</ul>':'')+'</div><div class="actions" id="acoes"></div><nav class="pn" id="navaula" aria-label="Navegação entre aulas"></nav>';
+   +'<div class="prose">'+(a.resumo?'<p>'+esc(a.resumo)+'</p>':'')+(tops?'<h2>Nesta aula</h2><ul>'+tops+'</ul>':'')+'</div><div class="actions" id="acoes"></div><nav class="pn" id="navaula" aria-label="Navegação entre aulas"></nav>';
   var f=$('.facade'),pl=$('#player');
   f.addEventListener('click',function(){
     var i=document.createElement('iframe');

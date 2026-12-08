@@ -1,6 +1,6 @@
 /* ============================================================
    CADASTRO DO CURSO. Tudo que aparece na área de membros sai daqui.
-   (Conteúdo de exemplo: troque nomes, textos e vídeos pelos reais.)
+   (As aulas e os vídeos são de exemplo: troque pelos reais.)
 
    COMO ADICIONAR UMA VIDEOAULA
    1. Copie um bloco com tipo:'video' e cole no fim da lista AULAS.
@@ -22,70 +22,82 @@
    ============================================================ */
 
 window.CURSO = {
-  nome: 'Design para influenciadores (curso de exemplo)',
-  descricao: 'Aprenda a montar a identidade visual do seu perfil, criar posts com hierarquia, stories legíveis e capas de destaques que combinam entre si. Cada módulo mistura videoaulas e aulas escritas com imagens, para você estudar do seu jeito. Este é um conteúdo de exemplo, os textos e vídeos finais serão colocados depois.'
+  nome: 'Design por Bíblia Clash',
+  descricao: 'Processo de criação e publicação: da construção da mensagem e da preparação visual até a aplicação prática no design.'
 };
 
+/* MÓDULOS (6). desc = descrição que aparece dentro do módulo aberto. */
 window.MODULOS = [
-  { nome: 'Identidade do perfil' },
-  { nome: 'Cores e fontes' },
-  { nome: 'Feed e posts' },
-  { nome: 'Stories' },
-  { nome: 'Capas e destaques' }
+  { nome: 'Criando seu perfil', desc: '' },
+  { nome: 'Cores e fontes',     desc: '' },
+  { nome: 'Feed',               desc: '' },
+  { nome: 'Construção da mensagem', desc: 'Definição do tema, pesquisa e escolha da referência bíblica, interpretação do versículo e desenvolvimento da frase principal.' },
+  { nome: 'Preparação visual', desc: 'Seleção da referência visual (anime, filme, jogo ou personagem) e aprimoramento da imagem: resolução, iluminação, cores, nitidez e enquadramento.' },
+  { nome: 'Aplicação prática — Design', desc: 'Desenvolvimento da arte, composição dos elementos, aplicação da tipografia, organização do texto bíblico e identidade visual da Bíblia Clash.' }
 ];
 
+/* TRILHAS: os 3 pôsteres do carrossel (capas do Lucas). Cada um abre o módulo indicado em modulo. */
 window.TRILHAS = [
-  { titulo: 'PERFIL',        modulo: 'Identidade do perfil', cor: 'p1' },
-  { titulo: 'CORES E FONTES', modulo: 'Cores e fontes',       cor: 'p2' },
-  { titulo: 'FEED',          modulo: 'Feed e posts',         cor: 'p3' },
-  { titulo: 'STORIES',       modulo: 'Stories',              cor: 'p4' }
+  { titulo: 'Criando seu perfil', modulo: 'Criando seu perfil', img: 'img/trilha-criando-perfil.webp' },
+  { titulo: 'Cores e fontes',     modulo: 'Cores e fontes',     img: 'img/trilha-cores-e-fontes.webp' },
+  { titulo: 'Feed',               modulo: 'Feed',               img: 'img/trilha-feed.webp' }
 ];
 
+/* duracao: deixe '' para não mostrar. Todas as aulas abaixo são de exemplo (exemplo:true). */
 window.AULAS = [
-  /* ---------- Identidade do perfil ---------- */
-  { id:'v-perfil', tipo:'video', thumb:'img/thumb-v-perfil.svg', modulo:'Identidade do perfil', exemplo:true,
-    titulo:'Montando o perfil: foto, nome e bio', duracao:'6 min', ytId:'jNQXAC9IVRw',
-    resumo:'O que precisa estar claro para quem chega no seu perfil pela primeira vez.',
-    topicos:['Foto de perfil que aparece bem pequena','Nome e bio que dizem o que você faz','Link e botões na ordem certa'] },
+  /* ---------- Criando seu perfil ---------- */
+  { id:'v-perfil-bio', tipo:'video', thumb:'img/thumb-v-perfil-bio.svg', modulo:'Criando seu perfil', exemplo:true,
+    titulo:'Bio do perfil', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-perfil-foto', tipo:'video', thumb:'img/thumb-v-perfil-foto.svg', modulo:'Criando seu perfil', exemplo:true,
+    titulo:'Foto de perfil', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-perfil-destaques', tipo:'video', thumb:'img/thumb-v-perfil-destaques.svg', modulo:'Criando seu perfil', exemplo:true,
+    titulo:'Destaques', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
 
   /* ---------- Cores e fontes ---------- */
-  { id:'v-paleta', tipo:'video', thumb:'img/thumb-v-paleta.svg', modulo:'Cores e fontes', exemplo:true,
-    titulo:'Como escolher a paleta do seu perfil', duracao:'8 min', ytId:'jNQXAC9IVRw',
-    resumo:'Escolha uma cor principal e monte cores de apoio e de destaque.',
-    topicos:['Como partir de uma cor principal','Cor base, de apoio e de destaque','Como testar se o texto fica legível'] },
+  { id:'v-cores-paleta', tipo:'video', thumb:'img/thumb-v-cores-paleta.svg', modulo:'Cores e fontes', exemplo:true,
+    titulo:'Paleta de cores', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
   { id:'e-paleta', tipo:'escrita', thumb:'img/thumb-e-paleta.svg', modulo:'Cores e fontes', exemplo:true,
-    titulo:'Paleta de cores para o seu perfil', duracao:'7 min de leitura', arquivo:'escrita-paleta.html',
-    resumo:'Como montar três papéis de cor e testar o contraste do texto.' },
-  { id:'v-fontes', tipo:'video', thumb:'img/thumb-v-fontes.svg', modulo:'Cores e fontes', exemplo:true,
-    titulo:'Fontes: quantas usar e como combinar', duracao:'7 min', ytId:'jNQXAC9IVRw',
-    resumo:'Menos fontes, mais personalidade: um par simples resolve quase tudo.',
-    topicos:['Uma fonte para títulos e outra para texto','Pesos e tamanhos em vez de mais fontes','Onde usar cada uma no feed e nos stories'] },
+    titulo:'Paleta de cores para o seu perfil', duracao:'', arquivo:'escrita-paleta.html', resumo:'Como montar três papéis de cor e testar o contraste do texto.' },
+  { id:'v-cores-tipografia', tipo:'video', thumb:'img/thumb-v-cores-tipografia.svg', modulo:'Cores e fontes', exemplo:true,
+    titulo:'Tipografia', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
 
-  /* ---------- Feed e posts ---------- */
-  { id:'v-feed-padrao', tipo:'video', thumb:'img/thumb-v-feed-padrao.svg', modulo:'Feed e posts', exemplo:true,
-    titulo:'Montando um feed com padrão visual', duracao:'12 min', ytId:'jNQXAC9IVRw',
-    resumo:'Crie modelos que se repetem para o perfil ser reconhecido de longe.',
-    topicos:['Modelos de post que você reaproveita','Ritmo entre post de texto e post de imagem','Como revisar o feed todo de uma vez'] },
-  { id:'e-hierarquia', tipo:'escrita', thumb:'img/thumb-e-hierarquia.svg', modulo:'Feed e posts', exemplo:true,
-    titulo:'Hierarquia visual em um post', duracao:'6 min de leitura', arquivo:'escrita-hierarquia.html',
-    resumo:'Passo a passo para o olhar do seu seguidor saber por onde começar.' },
-  { id:'v-feed-hierarquia', tipo:'video', thumb:'img/thumb-v-feed-hierarquia.svg', modulo:'Feed e posts', exemplo:true,
-    titulo:'Hierarquia em posts: o que o olho vê primeiro', duracao:'9 min', ytId:'jNQXAC9IVRw',
-    resumo:'Use tamanho, peso e espaço para guiar a leitura do post.',
-    topicos:['Uma mensagem por post','Título, apoio e detalhe','O teste de apertar os olhos'] },
+  /* ---------- Feed ---------- */
+  { id:'v-feed-organizacao', tipo:'video', thumb:'img/thumb-v-feed-organizacao.svg', modulo:'Feed', exemplo:true,
+    titulo:'Organização do feed', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-feed-consistencia', tipo:'video', thumb:'img/thumb-v-feed-consistencia.svg', modulo:'Feed', exemplo:true,
+    titulo:'Consistência visual', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
 
-  /* ---------- Stories ---------- */
-  { id:'v-stories-layout', tipo:'video', thumb:'img/thumb-v-stories-layout.svg', modulo:'Stories', exemplo:true,
-    titulo:'Layout de stories fáceis de ler no celular', duracao:'10 min', ytId:'jNQXAC9IVRw',
-    resumo:'Posicione texto e elementos sem esbarrar nos botões do aplicativo.',
-    topicos:['Formato 9:16 e zonas livres','Texto curto e grande','Um modelo repetido em toda a sequência'] },
-  { id:'e-stories', tipo:'escrita', thumb:'img/thumb-e-stories.svg', modulo:'Stories', exemplo:true,
-    titulo:'Layout de story: zonas livres e leitura rápida', duracao:'6 min de leitura', arquivo:'escrita-stories.html',
-    resumo:'Onde colocar texto, o que deixar livre e como repetir um modelo.' },
+  /* ---------- Construção da mensagem ---------- */
+  { id:'v-msg-tema', tipo:'video', thumb:'img/thumb-v-msg-tema.svg', modulo:'Construção da mensagem', exemplo:true,
+    titulo:'Definição do tema', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-msg-referencia', tipo:'video', thumb:'img/thumb-v-msg-referencia.svg', modulo:'Construção da mensagem', exemplo:true,
+    titulo:'Pesquisa e escolha da referência bíblica', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-msg-versiculo', tipo:'video', thumb:'img/thumb-v-msg-versiculo.svg', modulo:'Construção da mensagem', exemplo:true,
+    titulo:'Interpretação do versículo', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-msg-frase', tipo:'video', thumb:'img/thumb-v-msg-frase.svg', modulo:'Construção da mensagem', exemplo:true,
+    titulo:'Desenvolvimento da frase principal', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
 
-  /* ---------- Capas e destaques ---------- */
-  { id:'v-capas', tipo:'video', thumb:'img/thumb-v-capas.svg', modulo:'Capas e destaques', exemplo:true,
-    titulo:'Capas de destaques que combinam entre si', duracao:'6 min', ytId:'jNQXAC9IVRw',
-    resumo:'Padronize ícones, cores e margens das capas dos destaques.',
-    topicos:['Um ícone simples por assunto','Margem de segurança no recorte redondo','Cores da paleta, sem exceções'] }
+  /* ---------- Preparação visual ---------- */
+  { id:'v-vis-referencia', tipo:'video', thumb:'img/thumb-v-vis-referencia.svg', modulo:'Preparação visual', exemplo:true,
+    titulo:'Seleção da referência visual', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-vis-resolucao', tipo:'video', thumb:'img/thumb-v-vis-resolucao.svg', modulo:'Preparação visual', exemplo:true,
+    titulo:'Aprimoramento da imagem: resolução e nitidez', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-vis-iluminacao', tipo:'video', thumb:'img/thumb-v-vis-iluminacao.svg', modulo:'Preparação visual', exemplo:true,
+    titulo:'Aprimoramento da imagem: iluminação e cores', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-vis-enquadramento', tipo:'video', thumb:'img/thumb-v-vis-enquadramento.svg', modulo:'Preparação visual', exemplo:true,
+    titulo:'Aprimoramento da imagem: enquadramento', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+
+  /* ---------- Aplicação prática — Design ---------- */
+  { id:'v-art-desenvolvimento', tipo:'video', thumb:'img/thumb-v-art-desenvolvimento.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Desenvolvimento da arte', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-art-composicao', tipo:'video', thumb:'img/thumb-v-art-composicao.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Composição dos elementos', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-art-tipografia', tipo:'video', thumb:'img/thumb-v-art-tipografia.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Aplicação da tipografia', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'e-hierarquia', tipo:'escrita', thumb:'img/thumb-e-hierarquia.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Hierarquia visual na arte', duracao:'', arquivo:'escrita-hierarquia.html', resumo:'Passo a passo para o olhar saber por onde começar.' },
+  { id:'v-art-texto-biblico', tipo:'video', thumb:'img/thumb-v-art-texto-biblico.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Organização do texto bíblico', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] },
+  { id:'v-art-identidade', tipo:'video', thumb:'img/thumb-v-art-identidade.svg', modulo:'Aplicação prática — Design', exemplo:true,
+    titulo:'Identidade visual da Bíblia Clash', duracao:'', ytId:'jNQXAC9IVRw', resumo:'', topicos:[] }
 ];
