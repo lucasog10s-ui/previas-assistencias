@@ -77,11 +77,12 @@ function home(){
     return true;
   }
   function draw(){
-    var filtering=!!(f.tipo||f.q),shown=0,html='';
+    var filtering=!!(f.tipo||f.q),shown=0,html='',lastEt='';
     M.forEach(function(m,i){
       var all=A.filter(function(a){return a.modulo===m.nome}),l=all.filter(match);
       if(!l.length)return;shown+=l.length;
       var n=all.filter(function(a){return isDone(a.id)}).length,op=filtering||openSet[i];
+      if(m.etapa&&m.etapa!==lastEt){html+='<div class="etapa"><span>Etapa do curso · colaboração</span><b>'+esc(m.etapa)+'</b><small>Processo de criação e publicação</small></div>'}lastEt=m.etapa||'';
       html+='<section class="acc" id="mod-'+i+'"><h3><button type="button" aria-expanded="'+op+'" aria-controls="pn-'+i+'" data-i="'+i+'"><span class="mt"><b>'+esc(m.nome)+'</b><small>'+n+'/'+all.length+' aulas concluídas</small></span><svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="rows" id="pn-'+i+'"'+(op?'':' hidden')+'>'+(m.desc?'<p class="mdesc">'+esc(m.desc)+'</p>':'')+l.map(row).join('')+'</div></section>';
     });
     list.innerHTML=html||'<div class="empty">Nenhum conteúdo encontrado. Tente outro filtro ou outra palavra.</div>';

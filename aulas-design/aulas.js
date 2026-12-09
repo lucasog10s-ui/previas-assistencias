@@ -22,18 +22,18 @@
    ============================================================ */
 
 window.CURSO = {
-  nome: 'Design por Bíblia Clash',
-  descricao: 'Processo de criação e publicação: da construção da mensagem e da preparação visual até a aplicação prática no design.'
+  nome: 'Design Visionário',
+  descricao: 'Curso da comunidade Design Visionário: perfil, cores e fontes, feed e o processo de criação da etapa Design por Bíblia Clash, com videoaulas e aulas escritas.'
 };
 
-/* MÓDULOS (6). desc = descrição que aparece dentro do módulo aberto. */
+/* MÓDULOS (6). etapa = agrupa módulos sob um título (ex.: a etapa Design por Bíblia Clash). desc = descrição que aparece dentro do módulo aberto. */
 window.MODULOS = [
   { nome: 'Criando seu perfil', desc: '' },
   { nome: 'Cores e fontes',     desc: '' },
   { nome: 'Feed',               desc: '' },
-  { nome: 'Construção da mensagem', desc: 'Definição do tema, pesquisa e escolha da referência bíblica, interpretação do versículo e desenvolvimento da frase principal.' },
-  { nome: 'Preparação visual', desc: 'Seleção da referência visual (anime, filme, jogo ou personagem) e aprimoramento da imagem: resolução, iluminação, cores, nitidez e enquadramento.' },
-  { nome: 'Aplicação prática — Design', desc: 'Desenvolvimento da arte, composição dos elementos, aplicação da tipografia, organização do texto bíblico e identidade visual da Bíblia Clash.' }
+  { nome: 'Construção da mensagem', etapa: 'Design por Bíblia Clash', desc: 'Definição do tema, pesquisa e escolha da referência bíblica, interpretação do versículo e desenvolvimento da frase principal.' },
+  { nome: 'Preparação visual', etapa: 'Design por Bíblia Clash', desc: 'Seleção da referência visual (anime, filme, jogo ou personagem) e aprimoramento da imagem: resolução, iluminação, cores, nitidez e enquadramento.' },
+  { nome: 'Aplicação prática — Design', etapa: 'Design por Bíblia Clash', desc: 'Desenvolvimento da arte, composição dos elementos, aplicação da tipografia, organização do texto bíblico e identidade visual da Bíblia Clash.' }
 ];
 
 /* TRILHAS: os 3 pôsteres do carrossel (capas do Lucas). Cada um abre o módulo indicado em modulo. */
